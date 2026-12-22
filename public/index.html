@@ -1150,12 +1150,12 @@
 </footer>
 
 <!-- Dispatch Courier Helper Bot -->
-<div class="courier-panel" id="courierPanel" role="dialog" aria-label="Dispatch Courier Helper">
+<div class="courier-panel" id="courierPanel" role="dialog" aria-label="Your Buddy - Not AnotherAi">
   <div class="courier-header">
     <div class="courier-header-left">
       <div>
-        <div class="courier-header-title">Dispatch Courier</div>
-        <div class="courier-header-sub">Not Another AI Guide</div>
+        <div class="courier-header-title">Your Buddy - Not AnotherAi</div>
+        <div class="courier-header-sub">Studio Guide</div>
       </div>
     </div>
     <button type="button" class="courier-close" id="courierCloseBtn" aria-label="Close helper">&times;</button>
@@ -1179,8 +1179,8 @@
 </div>
 
 <div class="courier-launcher">
-  <button type="button" class="courier-tooltip" id="courierTooltip" aria-label="Open Dispatch Courier helper">Need help? Ask Courier</button>
-  <button type="button" class="courier-fab" id="courierFab" aria-label="Toggle Dispatch Courier helper" aria-expanded="false" aria-controls="courierPanel">
+  <button type="button" class="courier-tooltip" id="courierTooltip" aria-label="Open Your Buddy helper">Need help? Ask Your Buddy</button>
+  <button type="button" class="courier-fab" id="courierFab" aria-label="Toggle Your Buddy helper" aria-expanded="false" aria-controls="courierPanel">
     <video id="courierFabVideo" src="assets/courier/courier-idle.mp4" autoplay loop muted playsinline preload="metadata"></video>
   </button>
 </div>
@@ -1609,7 +1609,7 @@
     if (!courierInitialized) {
       courierInitialized = true;
       addCourierMessage(
-        'Hey! I’m Dispatch Courier, your guide to Not Another AI (notanotherai.studio). Pick an app below or ask me anything.',
+        'Hey! I’m Your Buddy, your guide to Not Another AI (notanotherai.studio). Pick an app below or ask me anything.',
         'bot',
         [
           { label: 'Open Wayfare', href: 'https://wayfare.notanotherai.studio' },
