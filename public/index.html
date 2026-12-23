@@ -1208,8 +1208,10 @@
         "Adapts to solo travelers, couples, and multi-stop international routes",
         "Built to save hours of planning while keeping you in control of every stop"
       ],
-      ctaText: "Launch Wayfare App →",
-      ctaUrl: "https://wayfare.notanotherai.studio",
+      ctaText: "Get on Google Play →",
+      ctaUrl: "https://play.google.com/store/apps/details?id=com.notanotherai.wayfare",
+      webText: "Launch Web App →",
+      webUrl: "https://wayfare.notanotherai.studio",
       videoText: "Watch Video on YouTube →",
       videoUrl: "https://youtu.be/ZnJ1hlqNPOw",
       supportEmail: "wayfare@notanotherai.studio",
@@ -1217,7 +1219,7 @@
       supportMailto: "mailto:wayfare@notanotherai.studio?subject=%5BWayfare%5D%20Support%20Request",
       panelTitle: "PRODUCT ARCHITECTURE",
       metrics: [
-        { label: "Platform", value: "Web & Mobile Experience" },
+        { label: "Platform", value: "Android (Google Play) & Web" },
         { label: "Live Subdomain", value: "wayfare.notanotherai.studio" },
         { label: "Studio Endorsement", value: "Not Another AI Travel Suite" }
       ]
@@ -1318,6 +1320,10 @@
         </div>`
       : '';
 
+    const webBtnHtml = app.webUrl
+      ? `<a href="${app.webUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${app.webText}</a>`
+      : '';
+
     const videoBtnHtml = app.videoUrl
       ? `<a href="${app.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">${app.videoText}</a>`
       : '';
@@ -1336,6 +1342,7 @@
         </ul>
         <div class="subsite-cta-row">
           <a href="${app.ctaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${app.ctaText}</a>
+          ${webBtnHtml}
           ${videoBtnHtml}
           <a href="${app.supportMailto}" class="btn btn-outline">App Support (${app.name})</a>
         </div>
@@ -1508,11 +1515,11 @@
 
     if (q.includes('wayfare') || q.includes('travel') || q.includes('trip') || q.includes('itinerary') || (q.includes('video') && !q.includes('channel'))) {
       return {
-        text: 'Wayfare is live at wayfare.notanotherai.studio. You can also watch the Wayfare intro video on YouTube, or email wayfare@notanotherai.studio.',
+        text: 'Wayfare is now live on Google Play and on the web at wayfare.notanotherai.studio! You can also watch the intro video on YouTube or email wayfare@notanotherai.studio.',
         actions: [
-          { label: 'Launch Wayfare', href: 'https://wayfare.notanotherai.studio' },
-          { label: 'Watch Video', href: 'https://youtu.be/ZnJ1hlqNPOw' },
-          { label: 'View Card', onClick: () => jumpToApp('wayfare') }
+          { label: 'Get on Google Play', href: 'https://play.google.com/store/apps/details?id=com.notanotherai.wayfare' },
+          { label: 'Launch Web App', href: 'https://wayfare.notanotherai.studio' },
+          { label: 'Watch Video', href: 'https://youtu.be/ZnJ1hlqNPOw' }
         ]
       };
     }
@@ -1525,13 +1532,22 @@
         ]
       };
     }
-    if (q.includes('secondlook') || q.includes('second look') || q.includes('decision') || q.includes('play store')) {
+    if (q.includes('secondlook') || q.includes('second look') || q.includes('decision')) {
       return {
         text: 'SecondLook turns high-stakes choices into structured decision briefings on Android. Support goes to secondlook@notanotherai.studio.',
         actions: [
           { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.secondlook.ai.staging' },
           { label: 'View Card', onClick: () => jumpToApp('secondlook') },
           { label: 'Email SecondLook', href: 'mailto:secondlook@notanotherai.studio?subject=%5BSecondLook%5D%20Support%20Request' }
+        ]
+      };
+    }
+    if (q.includes('play store') || q.includes('android') || q.includes('download')) {
+      return {
+        text: 'Both Wayfare and SecondLook are live on Google Play!',
+        actions: [
+          { label: 'Wayfare on Play', href: 'https://play.google.com/store/apps/details?id=com.notanotherai.wayfare' },
+          { label: 'SecondLook on Play', href: 'https://play.google.com/store/apps/details?id=com.secondlook.ai.staging' }
         ]
       };
     }
@@ -1612,7 +1628,8 @@
         'Hey! I’m Your Buddy, your guide to Not Another AI (notanotherai.studio). Pick an app below or ask me anything.',
         'bot',
         [
-          { label: 'Open Wayfare', href: 'https://wayfare.notanotherai.studio' },
+          { label: 'Wayfare on Google Play', href: 'https://play.google.com/store/apps/details?id=com.notanotherai.wayfare' },
+          { label: 'Open Wayfare Web', href: 'https://wayfare.notanotherai.studio' },
           { label: 'Support Desk', onClick: () => jumpToSupport('Not Another AI') }
         ]
       );
