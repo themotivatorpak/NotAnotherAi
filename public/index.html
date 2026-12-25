@@ -938,6 +938,7 @@
     </a>
     <nav class="main-links">
       <a href="#portfolio">Apps &amp; Subsites</a>
+      <a href="who-we-are.html">Who We Are</a>
       <a href="#philosophy">Philosophy</a>
       <a href="#support">App Support</a>
       <a href="b2b.html">B2B &amp; White-Label</a>
@@ -1578,6 +1579,15 @@
         actions: [
           { label: 'View Upcoming', onClick: () => jumpToApp('upcoming') },
           { label: 'Early Access Email', href: 'mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Early%20Access%20%26%20Licensing' }
+        ]
+      };
+    }
+    if (q.includes('who') || q.includes('team') || q.includes('about') || q.includes('zaki') || q.includes('board') || q.includes('command')) {
+      return {
+        text: 'Not Another AI Studio is a blend of human governance and specialized AI team members coordinated through the NAI Command Center. Meet the full team on our Who We Are page.',
+        actions: [
+          { label: 'Who We Are', href: 'who-we-are.html' },
+          { label: 'Contact Studio', href: 'mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Studio%20Inquiry' }
         ]
       };
     }
