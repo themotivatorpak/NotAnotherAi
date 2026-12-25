@@ -940,7 +940,7 @@
       <a href="#portfolio">Apps &amp; Subsites</a>
       <a href="#philosophy">Philosophy</a>
       <a href="#support">App Support</a>
-      <a href="#business">Enterprise &amp; Licensing</a>
+      <a href="b2b.html">B2B &amp; White-Label</a>
     </nav>
     <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20General%20Inquiry" class="btn btn-primary">support@notanotherai.studio</a>
   </div>
@@ -1106,7 +1106,10 @@
       <p style="color: rgba(247, 246, 242, 0.78); font-size: 16px; margin-bottom: 28px;">
         We develop proprietary consumer and commercial software products while keeping flexible pathways open for enterprise teams, strategic licensees, and acquisition partners.
       </p>
-      <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Partnership%20%26%20Licensing%20Inquiry" class="btn btn-vermilion">Partner With Not Another AI</a>
+      <div class="hero-actions">
+        <a href="b2b.html" class="btn btn-vermilion">Explore B2B &amp; White-Label →</a>
+        <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Partnership%20%26%20Licensing%20Inquiry" class="btn btn-outline" style="color: var(--paper); border-color: rgba(247, 246, 242, 0.35);">Partner With Us</a>
+      </div>
     </div>
     <div>
       <div class="route-item">
@@ -1578,12 +1581,12 @@
         ]
       };
     }
-    if (q.includes('partner') || q.includes('licens') || q.includes('enterprise') || q.includes('white-label') || q.includes('acquire')) {
+    if (q.includes('partner') || q.includes('licens') || q.includes('enterprise') || q.includes('white-label') || q.includes('b2b') || q.includes('indus') || q.includes('trex') || q.includes('acquire')) {
       return {
-        text: 'For enterprise deployments, white-label licensing, or strategic partnerships, contact support@notanotherai.studio.',
+        text: 'We have a dedicated B2B page featuring IPPL TREX (built for Indus Pharma Pakistan) and white-label Wayfare previews. Email support@notanotherai.studio to connect.',
         actions: [
-          { label: 'Email Partnerships', href: 'mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Partnership%20%26%20Licensing%20Inquiry' },
-          { label: 'View Pipeline', onClick: () => jumpToApp('upcoming') }
+          { label: 'Open B2B Page', href: 'b2b.html' },
+          { label: 'Email Partnerships', href: 'mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%20B2B%5D%20Partnership%20%26%20Licensing%20Inquiry' }
         ]
       };
     }
