@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Not Another AI Studio — Field Notes &amp; Journal</title>
+    <link>https://notanotherai.studio/blog</link>
+    <description>Practical essays, travel route guides, and product thinking from Not Another AI Studio.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 26 Dec 2026 16:45:00 GMT</lastBuildDate>
+    <atom:link href="https://notanotherai.studio/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>7 Days in Tokyo, Lake Kawaguchiko &amp; Kyoto</title>
+      <link>https://notanotherai.studio/blog/7-days-tokyo-kawaguchiko-kyoto</link>
+      <guid>https://notanotherai.studio/blog/7-days-tokyo-kawaguchiko-kyoto</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>A realistic 7-day Japan planning blueprint with neighborhood clustering, the Airport Buffer Rule, and accurate WayFare Free vs. Pro disclosures.</description>
+    </item>
+    <item>
+      <title>Why We Built Offline SOS, “Show the Driver” &amp; Phrase Cards</title>
+      <link>https://notanotherai.studio/blog/why-we-built-offline-sos-driver-and-phrase-cards</link>
+      <guid>https://notanotherai.studio/blog/why-we-built-offline-sos-driver-and-phrase-cards</guid>
+      <pubDate>Sat, 26 Dec 2026 16:00:00 GMT</pubDate>
+      <description>The story behind WayFare's offline safety kit: 100% on-device Personal ICE Card, high-contrast driver placards, and essential offline phrases.</description>
+    </item>
+    <item>
+      <title>Why Most Travel Apps Feel Like Homework (And How We Pace Real Days)</title>
+      <link>https://notanotherai.studio/blog/why-most-travel-apps-feel-like-homework</link>
+      <guid>https://notanotherai.studio/blog/why-most-travel-apps-feel-like-homework</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <description>How neighborhood clustering, visible transit buffers, and offline-ready defaults replace frantic travel spreadsheets.</description>
+    </item>
+  </channel>
+</rss>
