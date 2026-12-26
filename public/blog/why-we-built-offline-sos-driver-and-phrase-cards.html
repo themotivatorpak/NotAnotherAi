@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why We Built Offline SOS, Show the Driver &amp; Phrase Cards — WayFare | Not Another AI Studio</title>
+  <meta name="description" content="The story behind WayFare's offline safety kit: Show the Driver placards, 100% on-device Personal ICE / Offline SOS card, and offline travel phrases — built for when airport Wi-Fi dies." />
+  <link rel="canonical" href="https://notanotherai.studio/blog/why-we-built-offline-sos-driver-and-phrase-cards.html" />
+  <meta name="theme-color" content="#111315" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/nai-logo-master.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111315;
+      --vermilion: #D94E28;
+      --paper: #F7F6F2;
+      --paper-alt: #EFECE6;
+      --muted: #4A4E54;
+      --hairline: rgba(17, 19, 21, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.72; -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .reading { max-width: 780px; margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 246, 242, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-lockup img { height: 36px; width: auto; display: block; }
+    .brand-name { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+    nav.main-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+    nav.main-links a { text-decoration: none; color: var(--ink); opacity: 0.84; }
+    nav.main-links a:hover, nav.main-links a.active { opacity: 1; color: var(--vermilion); }
+
+    .article-head { padding: 54px 0 32px; border-bottom: 1px solid var(--hairline); }
+    .back-link { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; text-decoration: none; color: var(--muted); margin-bottom: 18px; }
+    .back-link:hover { color: var(--vermilion); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .tag-pill { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--paper-alt); color: var(--vermilion); }
+    .tag-dark { background: #111315; color: #F7F6F2; }
+    .article-head h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .article-lead { font-size: 18px; color: var(--muted); margin-bottom: 22px; line-height: 1.55; }
+    .top-disclosure { background: #FFFFFF; border: 1px solid var(--hairline); border-left: 3px solid var(--vermilion); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+    .top-disclosure strong { color: var(--ink); }
+    .author-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .author-left { display: flex; align-items: center; gap: 12px; }
+    .author-left img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 1px solid var(--hairline); }
+    .author-name { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .author-role { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--vermilion); text-transform: uppercase; letter-spacing: 0.06em; }
+    .read-meta { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
+
+    .article-body { padding: 38px 0; border-bottom: 1px solid var(--hairline); }
+    .article-body p { font-size: 16.5px; color: #22262C; margin-bottom: 18px; }
+    .article-body h2 { font-size: 24px; letter-spacing: -0.02em; margin: 30px 0 12px; }
+    .article-body blockquote { border-left: 3px solid var(--vermilion); padding: 4px 0 4px 18px; margin: 24px 0; font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+
+    /* 3-Phone Card Showcase */
+    .phone-showcase {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      margin: 28px 0 32px; align-items: start;
+    }
+    .phone-card-fig {
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .phone-bezel {
+      background: #111315; padding: 10px 8px 12px; display: flex; flex-direction: column; align-items: center;
+    }
+    .phone-notch {
+      width: 46px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.22); margin-bottom: 8px;
+    }
+    .phone-screen-img {
+      width: 100%; border-radius: 10px; display: block; background: #FFFFFF;
+    }
+    .phone-screen-ui {
+      width: 100%; min-height: 365px; border-radius: 10px; background: #FFFFFF; padding: 14px 12px;
+      display: flex; flex-direction: column; gap: 10px; color: var(--ink); font-size: 12px; line-height: 1.4;
+    }
+    .ui-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #ECEAE4; padding-bottom: 8px; font-size: 11px; font-weight: 700;
+    }
+    .ui-pill-green {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600;
+      background: #DCFCE7; color: #166534; padding: 2px 7px; border-radius: 999px;
+    }
+    .ui-driver-box {
+      flex: 1; background: #111315; color: #FFFFFF; border-radius: 10px; padding: 16px 12px;
+      display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 8px;
+    }
+    .ui-driver-jp { font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: 0.02em; }
+    .ui-driver-en { font-size: 12px; color: rgba(247,246,242,0.82); }
+    .ui-driver-note {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #FCA5A5;
+      border-top: 1px solid rgba(255,255,255,0.16); padding-top: 8px; margin-top: 6px;
+    }
+    .ui-phrase {
+      background: #F7F6F2; border: 1px solid #E6E3DD; border-radius: 8px; padding: 9px 10px;
+    }
+    .ui-phrase-en { font-size: 11px; font-weight: 700; color: var(--ink); }
+    .ui-phrase-local { font-size: 13px; font-weight: 600; color: var(--vermilion); margin-top: 2px; }
+    .ui-phrase-rom { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--muted); }
+    .phone-cap {
+      padding: 10px 12px; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--hairline); line-height: 1.4;
+    }
+    .phone-cap strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
+    /* Pillar Rows */
+    .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 28px; }
+    .value-card { background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 10px; padding: 18px; }
+    .value-card .v-num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--vermilion); font-weight: 700; display: block; margin-bottom: 6px; }
+    .value-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .value-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 0; line-height: 1.5; }
+
+    table.tier-table {
+      width: 100%; border-collapse: collapse; margin: 16px 0 24px; background: #FFFFFF;
+      border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; font-size: 13.5px;
+    }
+    table.tier-table th, table.tier-table td { padding: 11px 14px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
+    table.tier-table th { background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; }
+    table.tier-table tr:last-child td { border-bottom: none; }
+
+    .subtle-product-box {
+      margin-top: 28px; background: #FFFFFF; border: 1px solid var(--ink); border-radius: 12px;
+      padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .subtle-product-box strong { display: block; font-size: 16px; margin-bottom: 3px; }
+    .subtle-product-box span { font-size: 13.5px; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; text-decoration: none; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+    .btn:hover { background: var(--vermilion); border-color: var(--vermilion); color: #FFFFFF; }
+    .btn-vermilion { background: var(--vermilion); border-color: var(--vermilion); color: #FFFFFF; }
+    .btn-vermilion:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+    .ref-box { margin-top: 22px; background: var(--paper-alt); border: 1px solid var(--hairline); border-radius: 10px; padding: 14px 18px; font-size: 13px; }
+    .ref-box strong { display: block; font-size: 11.5px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+    .ref-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ref-links a { font-size: 12.5px; color: var(--ink); text-decoration: none; background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 999px; padding: 4px 11px; }
+    .ref-links a:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+    /* Comments */
+    .comments-section { padding: 48px 0 76px; }
+    .comments-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .comments-head h2 { font-size: 25px; letter-spacing: -0.02em; }
+    .comment-form { background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 12px; padding: 20px; margin-bottom: 28px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; color: var(--ink); }
+    .field input, .field textarea { width: 100%; padding: 9px 11px; border-radius: 6px; border: 1px solid rgba(17, 19, 21, 0.22); background: var(--paper); font-family: inherit; font-size: 14px; color: var(--ink); }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .honeypot { display: none !important; }
+    .form-foot { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .form-status { font-size: 12.5px; color: #166534; font-weight: 500; }
+    .comment-list { display: flex; flex-direction: column; gap: 14px; }
+    .comment-item { background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 10px; padding: 16px 18px; }
+    .comment-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .c-author-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .c-author { font-size: 14px; font-weight: 700; }
+    .c-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+    .badge-brand_official, .badge-ai_persona { background: #111315; color: #F7F6F2; }
+    .badge-human_editor { background: #D94E28; color: #FFFFFF; }
+    .badge-visitor { background: var(--paper-alt); color: var(--muted); }
+    .c-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+    .c-body { font-size: 14.5px; color: #22262C; line-height: 1.55; margin-bottom: 8px; }
+    .c-reply-btn { background: none; border: none; color: var(--vermilion); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0; }
+    .c-reply-btn:hover { text-decoration: underline; }
+    .replies-wrap { margin-top: 12px; padding-left: 16px; border-left: 2px solid var(--hairline); display: flex; flex-direction: column; gap: 10px; }
+    .reply-box { margin-top: 10px; padding: 12px; background: var(--paper); border: 1px solid var(--hairline); border-radius: 8px; }
+
+    footer { background: var(--paper-alt); border-top: 1px solid var(--hairline); padding: 36px 0; font-size: 13px; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .footer-mark { width: 32px; height: auto; display: block; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .footer-links a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .footer-legal { width: 100%; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+
+    @media (max-width: 820px) {
+      .phone-showcase, .value-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      nav.main-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-inner">
+    <a href="/" class="brand-lockup">
+      <img src="/assets/brand/nai-logo-master.svg" alt="Not Another AI monogram" />
+      <span class="brand-name">Not another AI</span>
+    </a>
+    <nav class="main-links">
+      <a href="/">Home &amp; Apps</a>
+      <a href="/who-we-are">Who We Are</a>
+      <a href="/b2b">B2B &amp; White-Label</a>
+      <a href="/blog" class="active">Journal</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="reading">
+    <div class="article-head">
+      <a href="/blog" class="back-link">← Back to Studio Journal</a>
+      <div class="tag-row">
+        <span class="tag-pill">Wayfare · Product Story</span>
+        <span class="tag-pill tag-dark">Official Studio Guide</span>
+      </div>
+      <h1>Why We Built Offline SOS, “Show the Driver” &amp; Phrase Cards</h1>
+      <p class="article-lead">
+        Most travel apps shine on fast office Wi-Fi and quietly fall apart the moment you step out of an airport terminal with 1% signal and a tired taxi driver waiting. Here is why we built three unglamorous cards first.
+      </p>
+
+      <div class="top-disclosure">
+        <strong>Disclosure:</strong> Published by <strong>WayFare</strong> (by Not Another AI Studio — our own app). Includes one real in-app <em>Offline SOS / Personal ICE Card</em> screen alongside two illustrative card previews using sample placeholder text. Always test offline details in Airplane Mode before departing.
+      </div>
+
+      <div class="author-bar">
+        <div class="author-left">
+          <img src="/assets/apps/wayfare-logo.jpg" alt="WayFare Official" />
+          <div>
+            <div class="author-name">WayFare Official</div>
+            <div class="author-role">Not Another AI Studio · Brand Guide</div>
+          </div>
+        </div>
+        <span class="read-meta">December 26, 2026 &middot; 4 min read</span>
+      </div>
+    </div>
+
+    <div class="article-body">
+      <p>
+        It never happens when your phone is full and roaming works smoothly. It happens at 11:40 PM outside arrivals: your eSIM hasn't connected, your hotel confirmation is buried three layers deep in email, and the driver doesn't read English street names.
+      </p>
+      <p>
+        Before adding clever AI trip tools, we asked a simpler question: <strong>what does a real traveler actually need when the signal bar disappears?</strong> The answer came down to three calm, readable cards.
+      </p>
+
+      <blockquote>
+        “The best travel feature isn’t a flashy chatbot—it’s the address, allergy note, and one local phrase that still work in Airplane Mode.”
+      </blockquote>
+
+      <div class="phone-showcase">
+        <!-- 1. Real cropped in-app screenshot -->
+        <figure class="phone-card-fig">
+          <div class="phone-bezel">
+            <div class="phone-notch"></div>
+            <img class="phone-screen-img" src="/assets/blog/sos/wayfare-offline-sos-ui.jpg" alt="Real WayFare in-app Offline SOS and Personal ICE Card screen (on-device only)" loading="lazy" />
+          </div>
+          <figcaption class="phone-cap">
+            <strong>1. Offline SOS / ICE Card</strong>
+            Real in-app screen · 100% on-device only. Never sent to any server.
+          </figcaption>
+        </figure>
+
+        <!-- 2. Show the Driver Placard Preview -->
+        <figure class="phone-card-fig">
+          <div class="phone-bezel">
+            <div class="phone-notch"></div>
+            <div class="phone-screen-ui">
+              <div class="ui-hdr">
+                <span>Show the Driver</span>
+                <span class="ui-pill-green">OFFLINE</span>
+              </div>
+              <div class="ui-driver-box">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.12em;color:#D94E28;">PLEASE TAKE ME TO</div>
+                <div class="ui-driver-jp">新宿・サンプルホテル<br>東京都新宿区</div>
+                <div class="ui-driver-en">Sample Hotel Shinjuku<br>Shinjuku-ku, Tokyo</div>
+                <div class="ui-driver-note">High-contrast · Full-screen placard</div>
+              </div>
+              <div style="font-size:10.5px;color:var(--muted);text-align:center;">
+                Tap once to hand your screen to a driver with zero zooming or squinting.
+              </div>
+            </div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>2. “Show the Driver” Placard</strong>
+            Illustrative card preview using a sample placeholder hotel address.
+          </figcaption>
+        </figure>
+
+        <!-- 3. Offline Phrases Card Preview -->
+        <figure class="phone-card-fig">
+          <div class="phone-bezel">
+            <div class="phone-notch"></div>
+            <div class="phone-screen-ui">
+              <div class="ui-hdr">
+                <span>Offline Phrases</span>
+                <span class="ui-pill-green">OFFLINE</span>
+              </div>
+              <div class="ui-phrase">
+                <div class="ui-phrase-en">Please take me to this address.</div>
+                <div class="ui-phrase-local">この住所までお願いします</div>
+                <div class="ui-phrase-rom">Kono jūsho made onegai shimasu</div>
+              </div>
+              <div class="ui-phrase">
+                <div class="ui-phrase-en">Where is the nearest station?</div>
+                <div class="ui-phrase-local">一番近い駅はどこですか？</div>
+                <div class="ui-phrase-rom">Ichiban chikai eki wa doko desu ka?</div>
+              </div>
+              <div class="ui-phrase">
+                <div class="ui-phrase-en">I need medical help.</div>
+                <div class="ui-phrase-local">助けが必要です（病院）</div>
+                <div class="ui-phrase-rom">Tasuke ga hitsuyō desu (byōin)</div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>3. Offline Phrase Card</strong>
+            Illustrative card preview · Basic set ready offline; AI packs on Pro.
+          </figcaption>
+        </figure>
+      </div>
+
+      <h2>What a Real Traveler Actually Gets</h2>
+      <div class="value-grid">
+        <div class="value-card">
+          <span class="v-num">01 / PRIVACY FIRST</span>
+          <h3>ICE Stays On Your Device</h3>
+          <p>Emergency contacts, blood type, allergies, and embassy notes stay <strong>100% on-device</strong>—never uploaded to our servers. Export as a lock-screen wallpaper, phone Medical ID copy, or printable wallet card.</p>
+        </div>
+        <div class="value-card">
+          <span class="v-num">02 / ZERO FRICTION</span>
+          <h3>Calm Driver Handoffs</h3>
+          <p>No digging through PDFs or pinching tiny map text at a curb. Open a high-contrast, full-screen placard in one tap so drivers read your destination immediately.</p>
+        </div>
+        <div class="value-card">
+          <span class="v-num">03 / PREPAREDNESS</span>
+          <h3>Works Without Roaming</h3>
+          <p>Essential survival phrases and local-script cues sit ready before you land—because the moments you actually need help rarely wait for Wi-Fi.</p>
+        </div>
+      </div>
+
+      <h2>Accurate Free vs. Paid Breakdown</h2>
+      <table class="tier-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">Plan &amp; Terms</th>
+            <th style="width: 72%;">Offline SOS, Driver Card &amp; Phrases Included</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free ($0)</strong><br><small>Ad-supported · 5 single-city trips (1 yr, up to 10 days)</small></td>
+            <td>Includes basic <strong>“Show the Driver” placards</strong> and your <strong>100% on-device Personal ICE Card</strong> (with Lock-Screen Wallpaper, Copy for Medical ID, and Print Wallet Card backup).</td>
+          </tr>
+          <tr>
+            <td><strong>Paid — 60-Day Trip Pass / Monthly Pro / Annual Pro</strong><br><small>See live pricing in Google Play / WayFare</small></td>
+            <td>Unlocks full <strong>100% ad-free Offline Cache &amp; Airplane Mode</strong>, the <strong>Destination Travel Brief Card &amp; PDF</strong>, and the <strong>AI local-script &amp; spoken phrase pack</strong>. <small>(Monthly Pro: $3.99 1st month intro, then $4.99/mo auto-renewing. Annual Pro: $39.99 1st year intro, then $49.99/yr auto-renewing. Optional 60-Day Trip Pass: $9.99 one-time.)</small></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="subtle-product-box">
+        <div>
+          <strong>Set up your Personal ICE &amp; Driver Card before your next flight</strong>
+          <span>Free on web &amp; Android — always double-check saved addresses and test in Airplane Mode.</span>
+        </div>
+        <a href="https://wayfare.notanotherai.studio" target="_blank" rel="noopener noreferrer" class="btn">Open Wayfare →</a>
+      </div>
+
+      <div class="ref-box">
+        <strong>Related Reference</strong>
+        <div class="ref-links">
+          <a href="https://en.wikipedia.org/wiki/In_case_of_emergency" target="_blank" rel="noopener noreferrer">In Case of Emergency / ICE (Wikipedia)</a>
+          <a href="7-days-tokyo-kawaguchiko-kyoto.html">Read: 7 Days in Tokyo, Kawaguchiko &amp; Kyoto →</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="comments-section" id="comments">
+      <div class="comments-head">
+        <h2>Reader Comments (<span id="commentCount">0</span>)</h2>
+      </div>
+
+      <form class="comment-form" id="topCommentForm">
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="cName">Your Name</label>
+            <input id="cName" type="text" placeholder="e.g., Sarah K." required maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="cEmail">Email (optional, never shown)</label>
+            <input id="cEmail" type="email" placeholder="you@example.com" maxlength="120" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cBody">Comment</label>
+          <textarea id="cBody" placeholder="What’s the one thing you always save offline before flying? Share below..." required maxlength="2000"></textarea>
+        </div>
+        <div class="form-foot">
+          <span style="font-size:12px;color:var(--muted);">No login needed · Moderated · <a href="/privacy" style="color:var(--vermilion);">Privacy Policy</a></span>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="form-status" id="topFormStatus"></span>
+            <button type="submit" class="btn btn-vermilion">Post Comment →</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="comment-list" id="commentList"></div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="/assets/brand/nai-logo-master.svg" alt="Not Another AI monogram" class="footer-mark" />
+        <div>
+          <strong style="color: var(--ink);">Not Another AI</strong> (notanotherai.studio)<br>
+          <span>Don’t build AI for the sake of AI. Build things that matter and drive growth.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/blog">Journal</a>
+        <a href="/who-we-are">Who We Are</a>
+        <a href="/b2b">B2B</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/tos">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>&copy; 2026 Not Another AI Studio. All rights reserved.</span>
+      <span>Policies last updated December 26, 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const POST_SLUG = "why-we-built-offline-sos-driver-and-phrase-cards";
+
+  function badgeLabel(badge) {
+    if (badge === "brand_official") return "Official Studio Reply";
+    if (badge === "ai_persona") return "Studio Reply · AI Persona";
+    if (badge === "human_editor") return "Human Editor";
+    return "Reader";
+  }
+  function esc(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  let currentComments = [];
+
+  function renderComments() {
+    document.getElementById("commentCount").textContent = currentComments.length;
+    const roots = currentComments.filter(c => !c.parent_id);
+    const listEl = document.getElementById("commentList");
+
+    if (!roots.length) {
+      listEl.innerHTML = '<div class="comment-item" style="color:var(--muted);font-size:14px;">No comments yet — be the first to share a thought or question.</div>';
+      return;
+    }
+
+    listEl.innerHTML = roots.map(c => {
+      const replies = currentComments.filter(r => r.parent_id === c.id);
+      const repliesHtml = replies.length ? `
+        <div class="replies-wrap">
+          ${replies.map(r => `
+            <div class="comment-item" style="background:var(--paper);">
+              <div class="comment-top">
+                <div class="c-author-wrap">
+                  <span class="c-author">${esc(r.author_name)}</span>
+                  <span class="c-badge badge-${esc(r.author_badge)}">${badgeLabel(r.author_badge)}</span>
+                </div>
+                <span class="c-time">${esc(r.created_at)}</span>
+              </div>
+              <div class="c-body">${esc(r.body)}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      return `
+        <div class="comment-item" id="comment-${c.id}">
+          <div class="comment-top">
+            <div class="c-author-wrap">
+              <span class="c-author">${esc(c.author_name)}</span>
+              <span class="c-badge badge-${esc(c.author_badge)}">${badgeLabel(c.author_badge)}</span>
+            </div>
+            <span class="c-time">${esc(c.created_at)}</span>
+          </div>
+          <div class="c-body">${esc(c.body)}</div>
+          <button type="button" class="c-reply-btn" data-reply-to="${c.id}">Reply ↵</button>
+          <div id="reply-slot-${c.id}"></div>
+          ${repliesHtml}
+        </div>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".c-reply-btn").forEach(btn => {
+      btn.addEventListener("click", () => openReplyBox(Number(btn.dataset.replyTo)));
+    });
+  }
+
+  async function fetchComments() {
+    try {
+      const res = await fetch(`/api/comments?slug=${encodeURIComponent(POST_SLUG)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      currentComments = Array.isArray(data.comments) ? data.comments : [];
+      renderComments();
+    } catch {}
+  }
+
+  async function submitComment(payload, statusEl, formEl) {
+    statusEl.style.color = "#4A4E54";
+    statusEl.textContent = "Sending...";
+    try {
+      const res = await fetch("/api/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        statusEl.style.color = "#B91C1C";
+        statusEl.textContent = data.error || "Could not submit comment.";
+        return false;
+      }
+      statusEl.style.color = "#166534";
+      statusEl.textContent = "Thanks! Your comment is awaiting quick review ✓";
+      if (formEl) formEl.reset();
+      return true;
+    } catch {
+      statusEl.style.color = "#B91C1C";
+      statusEl.textContent = "Network error — please try again.";
+      return false;
+    }
+  }
+
+  function openReplyBox(parentId) {
+    const slot = document.getElementById("reply-slot-" + parentId);
+    if (slot.innerHTML.trim()) { slot.innerHTML = ""; return; }
+    slot.innerHTML = `
+      <form class="reply-box" data-parent="${parentId}">
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+        <div class="form-grid" style="margin-bottom:8px;">
+          <div class="field"><label>Your Name</label><input type="text" class="r-name" placeholder="Your name" required maxlength="60" /></div>
+          <div class="field"><label>Email (optional, private)</label><input type="email" class="r-email" placeholder="you@example.com" maxlength="120" /></div>
+        </div>
+        <div class="field"><label>Reply</label><textarea class="r-body" style="min-height:66px;" placeholder="Write a thoughtful reply..." required maxlength="2000"></textarea></div>
+        <div style="margin-top:8px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+          <span class="form-status r-status"></span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-outline r-cancel" style="padding:6px 12px;font-size:12.5px;">Cancel</button>
+            <button type="submit" class="btn btn-vermilion" style="padding:6px 12px;font-size:12.5px;">Post Reply →</button>
+          </div>
+        </div>
+      </form>
+    `;
+    slot.querySelector(".r-cancel").addEventListener("click", () => slot.innerHTML = "");
+    slot.querySelector("form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const ok = await submitComment({
+        slug: POST_SLUG,
+        parent_id: parentId,
+        author_name: slot.querySelector(".r-name").value.trim(),
+        author_email: slot.querySelector(".r-email").value.trim(),
+        body: slot.querySelector(".r-body").value.trim(),
+        website: e.target.querySelector('[name="website"]').value
+      }, slot.querySelector(".r-status"), e.target);
+      if (ok) setTimeout(() => slot.innerHTML = "", 2500);
+    });
+  }
+
+  document.getElementById("topCommentForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    await submitComment({
+      slug: POST_SLUG,
+      parent_id: null,
+      author_name: document.getElementById("cName").value.trim(),
+      author_email: document.getElementById("cEmail").value.trim(),
+      body: document.getElementById("cBody").value.trim(),
+      website: e.target.querySelector('[name="website"]').value
+    }, document.getElementById("topFormStatus"), e.target);
+  });
+
+  renderComments();
+  fetchComments();
+</script>
+</body>
+</html>
