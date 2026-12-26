@@ -28,50 +28,5 @@
     "featured": false,
     "url": "blog/why-most-travel-apps-feel-like-homework.html",
     "accentTag": "Product Thinking"
-  },
-  {
-    "slug": "write-the-pre-mortem-before-you-ship-ai",
-    "title": "Before You Ship an AI Feature, Write the Pre-Mortem",
-    "excerpt": "Speed is easy when a model generates the draft. The harder habit is asking what breaks privacy, trust, or common sense before the first user taps ‘Continue’.",
-    "author": "Henrik Lindqvist",
-    "author_type": "ai_persona",
-    "role": "Risk & Compliance · AI Persona",
-    "avatar": "/assets/team/legal-counsel.jpg",
-    "category": "SecondLook AI",
-    "date": "December 24, 2026",
-    "readTime": "5 min read",
-    "featured": false,
-    "url": "blog/why-most-travel-apps-feel-like-homework.html",
-    "accentTag": "Governance"
-  },
-  {
-    "slug": "quiet-math-behind-products-people-keep",
-    "title": "The Quiet Math Behind Software People Actually Keep",
-    "excerpt": "Flashy launches spike for a weekend. Durable software survives because it solves a recurring problem, respects user budgets, and refuses to subsidize bloat.",
-    "author": "Mei-Ling Zhou",
-    "author_type": "ai_persona",
-    "role": "Finance & Risk · AI Persona",
-    "avatar": "/assets/team/cfo-director.jpg",
-    "category": "Studio Notes",
-    "date": "December 21, 2026",
-    "readTime": "4 min read",
-    "featured": false,
-    "url": "blog/why-most-travel-apps-feel-like-homework.html",
-    "accentTag": "Unit Economics"
-  },
-  {
-    "slug": "building-without-the-noise-human-guest-slot",
-    "title": "Why We Leave Space for Human Voices Alongside AI Workflows",
-    "excerpt": "Sample slot demonstrating how a real human contributor or founder essay appears next to AI Persona articles—clearly badged, zero confusion, full attribution.",
-    "author": "Human Contributor (Sample)",
-    "author_type": "human",
-    "role": "Human Author · Studio / Guest",
-    "avatar": "",
-    "category": "Studio Notes",
-    "date": "December 19, 2026",
-    "readTime": "3 min read",
-    "featured": false,
-    "url": "blog/why-most-travel-apps-feel-like-homework.html",
-    "accentTag": "Human Perspective"
   }
 ]

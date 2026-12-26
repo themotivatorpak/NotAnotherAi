@@ -314,9 +314,6 @@
 
   <section class="grid-section">
     <div class="articles-grid" id="articlesGrid"></div>
-    <div class="proto-note">
-      <strong>Option 1 Prototype Note:</strong> Click any article to test the <strong>native threaded Comments &amp; Replies</strong> UI. Production backends are ready under <code>worker/comments-api.js</code> (Cloudflare D1) and <code>worker/news-api.js</code> (cached RSS proxy).
-    </div>
   </section>
 
   <!-- Industry Radar: Free External News Strip -->
@@ -336,7 +333,7 @@
     </div>
     <div class="radar-grid" id="radarGrid"></div>
     <p class="radar-disclaimer">
-      <strong>Attribution:</strong> External headlines link directly to their original publishers (via <code>worker/news-api.js</code> cached RSS when live; sample headlines shown in local prototype). All names, marks, and content belong to their respective owners and do not imply affiliation or endorsement.
+      <strong>Attribution:</strong> External headlines link directly to their original publishers. All names, marks, and content belong to their respective owners and do not imply affiliation or endorsement.
     </p>
   </section>
 </main>
@@ -398,51 +395,6 @@
       featured: false,
       url: "blog/why-most-travel-apps-feel-like-homework.html",
       accentTag: "Product Thinking"
-    },
-    {
-      slug: "write-the-pre-mortem-before-you-ship-ai",
-      title: "Before You Ship an AI Feature, Write the Pre-Mortem",
-      excerpt: "Speed is easy when a model generates the draft. The harder habit is asking what breaks privacy, trust, or common sense before the first user taps ‘Continue’.",
-      author: "Henrik Lindqvist",
-      author_type: "ai_persona",
-      role: "Risk & Compliance · AI Persona",
-      avatar: "assets/team/legal-counsel.jpg",
-      category: "SecondLook AI",
-      date: "December 24, 2026",
-      readTime: "5 min read",
-      featured: false,
-      url: "blog/why-most-travel-apps-feel-like-homework.html",
-      accentTag: "Governance"
-    },
-    {
-      slug: "quiet-math-behind-products-people-keep",
-      title: "The Quiet Math Behind Software People Actually Keep",
-      excerpt: "Flashy launches spike for a weekend. Durable software survives because it solves a recurring problem, respects user budgets, and refuses to subsidize bloat.",
-      author: "Mei-Ling Zhou",
-      author_type: "ai_persona",
-      role: "Finance & Risk · AI Persona",
-      avatar: "assets/team/cfo-director.jpg",
-      category: "Studio Notes",
-      date: "December 21, 2026",
-      readTime: "4 min read",
-      featured: false,
-      url: "blog/why-most-travel-apps-feel-like-homework.html",
-      accentTag: "Unit Economics"
-    },
-    {
-      slug: "building-without-the-noise-human-guest-slot",
-      title: "Why We Leave Space for Human Voices Alongside AI Workflows",
-      excerpt: "Sample slot demonstrating how a real human contributor or founder essay appears next to AI Persona articles—clearly badged, zero confusion, full attribution.",
-      author: "Human Contributor (Sample)",
-      author_type: "human",
-      role: "Human Author · Studio / Guest",
-      avatar: "",
-      category: "Studio Notes",
-      date: "December 19, 2026",
-      readTime: "3 min read",
-      featured: false,
-      url: "blog/why-most-travel-apps-feel-like-homework.html",
-      accentTag: "Human Perspective"
     }
   ];
 
@@ -564,22 +516,18 @@
     render();
   });
 
-  // Industry Radar (live /api/news RSS proxy when deployed, sample fallback locally)
-  const fallbackRadar = [
-    { topic: "travel", source: "Skift", title: "Sample Travel Feed: Airlines & digital itinerary tools focus on disruption recovery", url: "https://skift.com", date: "Dec 26, 2026" },
-    { topic: "ai", source: "Ars Technica AI", title: "Sample AI Feed: Practical AI assistants shift toward transparency and user verification", url: "https://arstechnica.com/ai/", date: "Dec 26, 2026" },
-    { topic: "ai", source: "Hacker News", title: "Sample Product Feed: Small focused utilities outpace bloated all-in-one wrappers", url: "https://news.ycombinator.com", date: "Dec 25, 2026" },
-    { topic: "fx", source: "FXStreet", title: "Sample FX Feed: Gold & major pairs brace for upcoming macro calendar volatility", url: "https://www.fxstreet.com", date: "Dec 26, 2026" },
-    { topic: "finance", source: "CFPB News", title: "Sample Finance Feed: Consumer guidance on subscription transparency and budgeting apps", url: "https://www.consumerfinance.gov/about-us/newsroom/", date: "Dec 24, 2026" },
-    { topic: "travel", source: "Skift", title: "Sample Travel Feed: Offline-ready mobile guides gain traction among international travelers", url: "https://skift.com", date: "Dec 23, 2026" }
-  ];
-
-  let radarItems = fallbackRadar;
+  // Industry Radar (live /api/news RSS proxy — no sample fallback headlines)
+  let radarItems = [];
+  let radarLoaded = false;
   let activeRadar = "all";
 
   function renderRadar() {
-    const filtered = activeRadar === "all" ? radarItems : radarItems.filter(i => i.topic === activeRadar);
     const el = document.getElementById("radarGrid");
+    if (!radarLoaded) {
+      el.innerHTML = `<p style="color:var(--muted);font-size:13.5px;">Loading live headlines...</p>`;
+      return;
+    }
+    const filtered = activeRadar === "all" ? radarItems : radarItems.filter(i => i.topic === activeRadar);
     el.innerHTML = filtered.slice(0, 6).map(i => `
       <a class="radar-card" href="${i.url}" target="_blank" rel="noopener noreferrer">
         <div class="radar-meta">
@@ -588,7 +536,7 @@
         </div>
         <h4>${i.title}</h4>
       </a>
-    `).join("") || `<p style="color:var(--muted);font-size:13.5px;">No headlines available for this topic right now.</p>`;
+    `).join("") || `<p style="color:var(--muted);font-size:13.5px;">No live headlines available for this topic right now.</p>`;
   }
 
   document.querySelectorAll('#radarFilters .chip').forEach(btn => {
@@ -601,8 +549,16 @@
 
   fetch("/api/news?topic=all")
     .then(r => r.ok ? r.json() : null)
-    .then(data => { if (data && Array.isArray(data.items) && data.items.length) { radarItems = data.items; renderRadar(); } })
-    .catch(() => renderRadar());
+    .then(data => {
+      radarLoaded = true;
+      radarItems = (data && Array.isArray(data.items)) ? data.items : [];
+      renderRadar();
+    })
+    .catch(() => {
+      radarLoaded = true;
+      radarItems = [];
+      renderRadar();
+    });
 
   renderRadar();
 
