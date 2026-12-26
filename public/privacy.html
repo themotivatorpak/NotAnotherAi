@@ -264,6 +264,11 @@
             <td><a href="mailto:support@notanotherai.studio">support@notanotherai.studio</a></td>
           </tr>
           <tr>
+            <td><strong>Studio Journal (<code>/blog</code>) &amp; Comments</strong><br><small>Active</small></td>
+            <td>Display name, submitted comment/reply text, moderation status (<code>pending</code>/<code>approved</code>), and optional private email (never displayed publicly or returned by the public API). Stored in <strong>Cloudflare D1</strong> (<code>nai-blog-comments</code>); protected by a hidden honeypot spam filter. Request removal anytime via email.</td>
+            <td><a href="mailto:support@notanotherai.studio">support@notanotherai.studio</a></td>
+          </tr>
+          <tr>
             <td><strong>B2B / Custom Portals</strong><br><small>(e.g., IPPL TREX)</small></td>
             <td>For custom enterprise deployments, the client organization generally acts as the <em>Data Controller</em> and determines employee account provisioning, retention, and internal policies. Not Another AI Studio acts as a <em>Service Provider / Processor</em> under applicable written terms.</td>
             <td><a href="mailto:support@notanotherai.studio">support@notanotherai.studio</a></td>
@@ -304,7 +309,7 @@
       <h2>6. Sharing &amp; Service Providers</h2>
       <p>We share limited information strictly as needed with trusted infrastructure providers bound by confidentiality and security obligations:</p>
       <ul>
-        <li><strong>Hosting, CDN &amp; Security:</strong> Cloudflare (Workers / static assets / DNS / protection).</li>
+        <li><strong>Hosting, CDN, Database &amp; Security:</strong> Cloudflare (Workers, static assets, DNS, protection, and <strong>Cloudflare D1</strong> SQLite database for moderated blog comments). Server-side <strong>Industry Radar</strong> headlines are fetched via cached RSS from public feeds (e.g., Skift, Ars Technica AI, Hacker News, FXStreet, CFPB News) without sharing visitor personal data.</li>
         <li><strong>App Backend, Auth &amp; Database:</strong> Google Firebase / Google Cloud (where used by an app).</li>
         <li><strong>AI Inference Providers:</strong> Google Gemini / cloud AI APIs solely to fulfill your requested outputs.</li>
         <li><strong>Distribution &amp; Billing:</strong> Google Play, <strong>Paddle</strong>, or <strong>Lemon Squeezy</strong> (where enabled for a product), which process payment card details directly—we never store card numbers.</li>
