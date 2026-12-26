@@ -89,6 +89,52 @@
     .route-card h3 { font-size: 17px; margin-bottom: 4px; color: var(--ink); }
     .route-card p { font-size: 14.5px; color: var(--muted); margin-bottom: 0; line-height: 1.55; }
 
+        /* Editorial Route Figures */
+    figure.route-figure {
+      margin: 18px 0 24px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    figure.route-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    figure.route-figure figcaption {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid var(--hairline);
+    }
+    figure.route-figure figcaption a {
+      color: var(--vermilion);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    figure.route-figure figcaption a:hover { text-decoration: underline; }
+    .route-card p a { color: var(--vermilion); text-decoration: none; border-bottom: 1px solid rgba(217, 78, 40, 0.3); }
+    .route-card p a:hover { border-bottom-color: var(--vermilion); }
+    .ref-box {
+      margin-top: 22px;
+      background: var(--paper-alt);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13px;
+    }
+    .ref-box strong { display: block; font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+    .ref-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ref-links a {
+      font-size: 12.5px; color: var(--ink); text-decoration: none;
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 999px; padding: 4px 11px;
+    }
+    .ref-links a:hover { border-color: var(--vermilion); color: var(--vermilion); }
     /* Buffer Callout */
     .buffer-box {
       background: var(--ink); color: var(--paper); border-radius: 12px; padding: 22px 24px; margin: 28px 0;
@@ -254,23 +300,39 @@
         <div class="route-day">Days 1–2</div>
         <div>
           <h3>Tokyo (West-Side Base)</h3>
-          <p>Keep arrival day light around <strong>Shinjuku</strong>: Tokyo Metropolitan Government Building observation deck and dinner at Omoide Yokocho. On Day 2, walk <strong>Meiji Jingu → Cat Street → Shibuya Crossing</strong> at dusk.</p>
+          <p>Keep arrival day light around <a href="https://en.wikipedia.org/wiki/Shinjuku" target="_blank" rel="noopener noreferrer"><strong>Shinjuku</strong></a>: Tokyo Metropolitan Government Building observation deck and dinner at Omoide Yokocho. On Day 2, walk <a href="https://en.wikipedia.org/wiki/Meiji_Shrine" target="_blank" rel="noopener noreferrer"><strong>Meiji Jingu</strong></a> → Cat Street → <a href="https://en.wikipedia.org/wiki/Shibuya_Crossing" target="_blank" rel="noopener noreferrer"><strong>Shibuya Crossing</strong></a> at dusk.</p>
         </div>
       </div>
+
+      <figure class="route-figure">
+        <img src="/assets/blog/japan/shibuya-crossing.jpg" alt="Shibuya Scramble Crossing in Tokyo at twilight dusk (AI-generated editorial illustration)" loading="lazy" />
+        <figcaption>
+          <span><strong>Tokyo · Shibuya Scramble Crossing</strong> at dusk — <a href="https://en.wikipedia.org/wiki/Shibuya_Crossing" target="_blank" rel="noopener noreferrer">Wikipedia reference →</a></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;">AI-generated editorial illustration</span>
+        </figcaption>
+      </figure>
 
       <div class="route-card">
         <div class="route-day">Day 3</div>
         <div>
           <h3>Lake Kawaguchiko (Weather Backup Ready)</h3>
-          <p>Take an early Fuji Excursion limited express or highway bus from Shinjuku (~2 hours — verify current JR East / highway bus timetables and seat reservation rules). Use the Red Line sightseeing bus to Oishi Park. Because Mount Fuji is frequently cloud-covered, keep an <strong>East Tokyo backup day</strong> (Asakusa + Ueno).</p>
+          <p>Take an early Fuji Excursion limited express or highway bus from Shinjuku (~2 hours — verify current JR East / highway bus timetables and seat reservation rules) to <a href="https://en.wikipedia.org/wiki/Lake_Kawaguchi" target="_blank" rel="noopener noreferrer"><strong>Lake Kawaguchiko</strong></a>. Use the Red Line sightseeing bus to Oishi Park. Because Mount Fuji is frequently cloud-covered, keep an <strong>East Tokyo backup day</strong> (Asakusa + Ueno).</p>
         </div>
       </div>
+
+      <figure class="route-figure">
+        <img src="/assets/blog/japan/lake-kawaguchiko.jpg" alt="Lake Kawaguchiko at calm sunrise with Mount Fuji framed by morning mist (AI-generated editorial illustration)" loading="lazy" />
+        <figcaption>
+          <span><strong>Yamanashi · Lake Kawaguchiko &amp; Mount Fuji</strong> — <a href="https://en.wikipedia.org/wiki/Lake_Kawaguchi" target="_blank" rel="noopener noreferrer">Wikipedia reference →</a></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;">AI-generated editorial illustration</span>
+        </figcaption>
+      </figure>
 
       <div class="route-card">
         <div class="route-day">Day 4</div>
         <div>
           <h3>Transit to Kyoto</h3>
-          <p>Build generous transfer buffers around the Shinkansen. Save your hotel name and street address in <strong>Japanese script</strong> before departing—especially if landing or arriving with spotty mobile data.</p>
+          <p>Build generous transfer buffers around the <a href="https://en.wikipedia.org/wiki/Shinkansen" target="_blank" rel="noopener noreferrer">Shinkansen</a>. Save your hotel name and street address in <strong>Japanese script</strong> before departing—especially if landing or arriving with spotty mobile data.</p>
         </div>
       </div>
 
@@ -278,9 +340,17 @@
         <div class="route-day">Days 5–7</div>
         <div>
           <h3>Kyoto &amp; Airport Return</h3>
-          <p><strong>Day 5:</strong> Kiyomizu-dera to Gion early. <strong>Day 6:</strong> Arashiyama (start early). <strong>Day 7:</strong> Fushimi Inari early, then the <strong>Haruka Express</strong> from Kyoto Station to Kansai International Airport (verify current JR West schedule).</p>
+          <p><strong>Day 5:</strong> <a href="https://en.wikipedia.org/wiki/Kiyomizu-dera" target="_blank" rel="noopener noreferrer">Kiyomizu-dera</a> to Gion early. <strong>Day 6:</strong> <a href="https://en.wikipedia.org/wiki/Arashiyama" target="_blank" rel="noopener noreferrer">Arashiyama</a> (start early). <strong>Day 7:</strong> <a href="https://en.wikipedia.org/wiki/Fushimi_Inari-taisha" target="_blank" rel="noopener noreferrer">Fushimi Inari-taisha</a> early, then the <a href="https://en.wikipedia.org/wiki/Haruka_(train)" target="_blank" rel="noopener noreferrer"><strong>Haruka Express</strong></a> from Kyoto Station to <a href="https://en.wikipedia.org/wiki/Kansai_International_Airport" target="_blank" rel="noopener noreferrer">Kansai International Airport</a> (verify current JR West schedule).</p>
         </div>
       </div>
+
+      <figure class="route-figure">
+        <img src="/assets/blog/japan/kyoto-torii.jpg" alt="Vermilion torii gates along a quiet morning stone path in Kyoto (AI-generated editorial illustration)" loading="lazy" />
+        <figcaption>
+          <span><strong>Kyoto · Vermilion Torii Pathway</strong> (Fushimi Inari area inspiration) — <a href="https://en.wikipedia.org/wiki/Fushimi_Inari-taisha" target="_blank" rel="noopener noreferrer">Wikipedia reference →</a></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;">AI-generated editorial illustration</span>
+        </figcaption>
+      </figure>
 
       <div class="buffer-box">
         <span class="kicker-mini">THE AIRPORT BUFFER RULE</span>
@@ -318,6 +388,20 @@
           <span>Start free on web &amp; Android — upgrade only if you need multi-city, offline, or AI tools.</span>
         </div>
         <a href="https://wayfare.notanotherai.studio" target="_blank" rel="noopener noreferrer" class="btn">Launch Wayfare →</a>
+      </div>
+
+            <div class="ref-box">
+        <strong>Further Reading &amp; Open References</strong>
+        <div class="ref-links">
+          <a href="https://en.wikipedia.org/wiki/Shibuya_Crossing" target="_blank" rel="noopener noreferrer">Shibuya Crossing (Wikipedia)</a>
+          <a href="https://en.wikipedia.org/wiki/Meiji_Shrine" target="_blank" rel="noopener noreferrer">Meiji Jingu (Wikipedia)</a>
+          <a href="https://en.wikipedia.org/wiki/Lake_Kawaguchi" target="_blank" rel="noopener noreferrer">Lake Kawaguchiko (Wikipedia)</a>
+          <a href="https://en.wikipedia.org/wiki/Shinkansen" target="_blank" rel="noopener noreferrer">Shinkansen (Wikipedia)</a>
+          <a href="https://en.wikipedia.org/wiki/Kiyomizu-dera" target="_blank" rel="noopener noreferrer">Kiyomizu-dera (Wikipedia)</a>
+          <a href="https://en.wikipedia.org/wiki/Arashiyama" target="_blank" rel="noopener noreferrer">Arashiyama (Wikipedia)</a>
+          <a href="https://en.wikipedia.org/wiki/Fushimi_Inari-taisha" target="_blank" rel="noopener noreferrer">Fushimi Inari-taisha (Wikipedia)</a>
+          <a href="https://en.wikipedia.org/wiki/Kansai_International_Airport" target="_blank" rel="noopener noreferrer">Kansai Airport (Wikipedia)</a>
+        </div>
       </div>
 
       <p style="font-size: 12px; color: var(--muted); margin-top: 18px;">
