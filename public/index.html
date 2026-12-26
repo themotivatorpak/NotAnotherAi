@@ -938,10 +938,10 @@
     </a>
     <nav class="main-links">
       <a href="#portfolio">Apps &amp; Subsites</a>
-      <a href="who-we-are.html">Who We Are</a>
+      <a href="/who-we-are">Who We Are</a>
       <a href="#philosophy">Philosophy</a>
       <a href="#support">App Support</a>
-      <a href="b2b.html">B2B &amp; White-Label</a>
+      <a href="/b2b">B2B &amp; White-Label</a>
     </nav>
     <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20General%20Inquiry" class="btn btn-primary">support@notanotherai.studio</a>
   </div>
@@ -1108,7 +1108,7 @@
         We develop proprietary consumer and commercial software products while keeping flexible pathways open for enterprise teams, strategic licensees, and acquisition partners.
       </p>
       <div class="hero-actions">
-        <a href="b2b.html" class="btn btn-vermilion">Explore B2B &amp; White-Label →</a>
+        <a href="/b2b" class="btn btn-vermilion">Explore B2B &amp; White-Label →</a>
         <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Partnership%20%26%20Licensing%20Inquiry" class="btn btn-outline" style="color: var(--paper); border-color: rgba(247, 246, 242, 0.35);">Partner With Us</a>
       </div>
     </div>
@@ -1138,17 +1138,27 @@
 </section>
 
 <footer>
-  <div class="container footer-inner">
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <img src="assets/brand/nai-logo-master.svg" alt="Not Another AI monogram" class="footer-mark" />
-      <div>
-        <strong style="color: var(--ink);">Not Another AI</strong> (notanotherai.studio)<br>
-        <span>Don’t build AI for the sake of AI. Build things that matter and drive growth.</span>
+  <div class="container">
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="assets/brand/nai-logo-master.svg" alt="Not Another AI monogram" class="footer-mark" />
+        <div>
+          <strong style="color: var(--ink);">Not Another AI</strong> (notanotherai.studio)<br>
+          <span>Don’t build AI for the sake of AI. Build things that matter and drive growth.</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+        <a href="/who-we-are" style="color: var(--ink); text-decoration: none; font-weight: 500;">Who We Are</a>
+        <a href="/b2b" style="color: var(--ink); text-decoration: none; font-weight: 500;">B2B</a>
+        <a href="/privacy" style="color: var(--ink); text-decoration: none; font-weight: 500;">Privacy Policy</a>
+        <a href="/tos" style="color: var(--ink); text-decoration: none; font-weight: 500;">Terms of Service</a>
+        <span>YouTube: <a href="https://www.youtube.com/channel/UC-SDmdiScr8u6YFfWHSCLWQ" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 600;">Not Another AI Channel</a></span>
+        <span>Support: <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Support%20Request" style="color: var(--ink); font-weight: 600;">support@notanotherai.studio</a></span>
       </div>
     </div>
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px;">
-      <span>YouTube: <a href="https://www.youtube.com/channel/UC-SDmdiScr8u6YFfWHSCLWQ" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 600;">Not Another AI Channel</a></span>
-      <span>Support: <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Support%20Request" style="color: var(--ink); font-weight: 600;">support@notanotherai.studio</a></span>
+    <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px;">
+      <span>&copy; 2026 Not Another AI Studio. All rights reserved.</span>
+      <span>Policies last updated December 26, 2026</span>
     </div>
   </div>
 </footer>
@@ -1579,6 +1589,15 @@
         actions: [
           { label: 'View Upcoming', onClick: () => jumpToApp('upcoming') },
           { label: 'Early Access Email', href: 'mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Early%20Access%20%26%20Licensing' }
+        ]
+      };
+    }
+    if (q.includes('privacy') || q.includes('policy') || q.includes('tos') || q.includes('terms') || q.includes('legal') || q.includes('delete') || q.includes('copyright')) {
+      return {
+        text: 'Our portfolio-wide Privacy Policy and Terms of Service cover notanotherai.studio, Wayfare, SecondLook AI, upcoming apps, and B2B portals.',
+        actions: [
+          { label: 'Privacy Policy', href: 'privacy.html' },
+          { label: 'Terms of Service', href: 'tos.html' }
         ]
       };
     }
