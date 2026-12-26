@@ -6,6 +6,13 @@
     "directory": "./public",
     "binding": "ASSETS"
   },
+  "d1_databases": [
+    {
+      "binding": "COMMENTS_DB",
+      "database_name": "nai-blog-comments",
+      "database_id": "6be5230f-90aa-46dc-ad95-204e78b406f6"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

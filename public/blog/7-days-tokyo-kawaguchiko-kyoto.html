@@ -328,14 +328,6 @@
     <section class="comments-section" id="comments">
       <div class="comments-head">
         <h2>Reader Comments (<span id="commentCount">0</span>)</h2>
-        <div class="mode-switch" title="Prototype helper: test how visitor vs studio replies look">
-          <span>Prototype view as:</span>
-          <select id="replyIdentity">
-            <option value="visitor">Visitor</option>
-            <option value="human_editor">Human Editor (Studio)</option>
-            <option value="brand_official">WayFare Official</option>
-          </select>
-        </div>
       </div>
 
       <form class="comment-form" id="topCommentForm">
@@ -396,39 +388,10 @@
 
 <script>
   const POST_SLUG = "7-days-tokyo-kawaguchiko-kyoto";
-  const STORAGE_KEY = "nai_blog_proto_comments_" + POST_SLUG;
 
-  const seedComments = [
-    {
-      id: 1,
-      parent_id: null,
-      author_name: "Demo Reader",
-      author_badge: "visitor",
-      body: "Keeping an East Tokyo backup day for Kawaguchiko is smart — last October Fuji was completely hidden behind clouds until noon.",
-      created_at: "Dec 26, 2026"
-    },
-    {
-      id: 2,
-      parent_id: 1,
-      author_name: "WayFare Official",
-      author_badge: "brand_official",
-      body: "Exactly why we pair Day 3 with Asakusa + Ueno as a one-tap weather swap. Always check live visibility cams the night before too!",
-      created_at: "Dec 26, 2026"
-    }
-  ];
-
-  function loadComments() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch {}
-    return seedComments;
-  }
-  function saveComments(list) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
-  }
   function badgeLabel(badge) {
     if (badge === "brand_official") return "Official Studio Reply";
+    if (badge === "ai_persona") return "Studio Reply · AI Persona";
     if (badge === "human_editor") return "Human Editor";
     return "Reader";
   }
@@ -436,14 +399,20 @@
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  let currentComments = [];
+
   function renderComments() {
-    const all = loadComments();
-    document.getElementById("commentCount").textContent = all.length;
-    const roots = all.filter(c => !c.parent_id);
+    document.getElementById("commentCount").textContent = currentComments.length;
+    const roots = currentComments.filter(c => !c.parent_id);
     const listEl = document.getElementById("commentList");
 
+    if (!roots.length) {
+      listEl.innerHTML = '<div class="comment-item" style="color:var(--muted);font-size:14px;">No comments yet — be the first to share a thought or question.</div>';
+      return;
+    }
+
     listEl.innerHTML = roots.map(c => {
-      const replies = all.filter(r => r.parent_id === c.id);
+      const replies = currentComments.filter(r => r.parent_id === c.id);
       const repliesHtml = replies.length ? `
         <div class="replies-wrap">
           ${replies.map(r => `
@@ -451,7 +420,7 @@
               <div class="comment-top">
                 <div class="c-author-wrap">
                   <span class="c-author">${esc(r.author_name)}</span>
-                  <span class="c-badge badge-${r.author_badge}">${badgeLabel(r.author_badge)}</span>
+                  <span class="c-badge badge-${esc(r.author_badge)}">${badgeLabel(r.author_badge)}</span>
                 </div>
                 <span class="c-time">${esc(r.created_at)}</span>
               </div>
@@ -466,7 +435,7 @@
           <div class="comment-top">
             <div class="c-author-wrap">
               <span class="c-author">${esc(c.author_name)}</span>
-              <span class="c-badge badge-${c.author_badge}">${badgeLabel(c.author_badge)}</span>
+              <span class="c-badge badge-${esc(c.author_badge)}">${badgeLabel(c.author_badge)}</span>
             </div>
             <span class="c-time">${esc(c.created_at)}</span>
           </div>
@@ -483,54 +452,94 @@
     });
   }
 
+  async function fetchComments() {
+    try {
+      const res = await fetch(`/api/comments?slug=${encodeURIComponent(POST_SLUG)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      currentComments = Array.isArray(data.comments) ? data.comments : [];
+      renderComments();
+    } catch {}
+  }
+
+  async function submitComment(payload, statusEl, formEl) {
+    statusEl.style.color = "#4A4E54";
+    statusEl.textContent = "Sending...";
+    try {
+      const res = await fetch("/api/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        statusEl.style.color = "#B91C1C";
+        statusEl.textContent = data.error || "Could not submit comment.";
+        return false;
+      }
+      statusEl.style.color = "#166534";
+      statusEl.textContent = "Thanks! Your comment is awaiting quick review ✓";
+      if (formEl) formEl.reset();
+      return true;
+    } catch {
+      statusEl.style.color = "#B91C1C";
+      statusEl.textContent = "Network error — please try again.";
+      return false;
+    }
+  }
+
   function openReplyBox(parentId) {
     const slot = document.getElementById("reply-slot-" + parentId);
     if (slot.innerHTML.trim()) { slot.innerHTML = ""; return; }
-    const mode = document.getElementById("replyIdentity").value;
-    const defaultName = mode === "brand_official" ? "WayFare Official" : (mode === "human_editor" ? "Not Another AI Editor" : "");
 
     slot.innerHTML = `
       <form class="reply-box" data-parent="${parentId}">
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
         <div class="form-grid" style="margin-bottom:8px;">
-          <div class="field"><label>Display Name</label><input type="text" class="r-name" value="${esc(defaultName)}" placeholder="Your name" required maxlength="60" /></div>
-          <div class="field"><label>Posting As</label><input type="text" value="${badgeLabel(mode)}" disabled /></div>
+          <div class="field"><label>Your Name</label><input type="text" class="r-name" placeholder="Your name" required maxlength="60" /></div>
+          <div class="field"><label>Email (optional, private)</label><input type="email" class="r-email" placeholder="you@example.com" maxlength="120" /></div>
         </div>
         <div class="field"><label>Reply</label><textarea class="r-body" style="min-height:66px;" placeholder="Write a thoughtful reply..." required maxlength="2000"></textarea></div>
-        <div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn btn-outline r-cancel" style="padding:6px 12px;font-size:12.5px;">Cancel</button>
-          <button type="submit" class="btn btn-vermilion" style="padding:6px 12px;font-size:12.5px;">Post Reply →</button>
+        <div style="margin-top:8px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+          <span class="form-status r-status"></span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-outline r-cancel" style="padding:6px 12px;font-size:12.5px;">Cancel</button>
+            <button type="submit" class="btn btn-vermilion" style="padding:6px 12px;font-size:12.5px;">Post Reply →</button>
+          </div>
         </div>
       </form>
     `;
     slot.querySelector(".r-cancel").addEventListener("click", () => slot.innerHTML = "");
-    slot.querySelector("form").addEventListener("submit", e => {
+    slot.querySelector("form").addEventListener("submit", async e => {
       e.preventDefault();
-      const name = slot.querySelector(".r-name").value.trim();
-      const body = slot.querySelector(".r-body").value.trim();
-      if (!name || !body) return;
-      const all = loadComments();
-      all.push({ id: Date.now(), parent_id: parentId, author_name: name, author_badge: document.getElementById("replyIdentity").value, body, created_at: "Just now (local prototype)" });
-      saveComments(all);
-      renderComments();
+      const hp = e.target.querySelector('[name="website"]').value;
+      const ok = await submitComment({
+        slug: POST_SLUG,
+        parent_id: parentId,
+        author_name: slot.querySelector(".r-name").value.trim(),
+        author_email: slot.querySelector(".r-email").value.trim(),
+        body: slot.querySelector(".r-body").value.trim(),
+        website: hp
+      }, slot.querySelector(".r-status"), e.target);
+      if (ok) setTimeout(() => slot.innerHTML = "", 2500);
     });
   }
 
-  document.getElementById("topCommentForm").addEventListener("submit", e => {
+  document.getElementById("topCommentForm").addEventListener("submit", async e => {
     e.preventDefault();
-    if (e.target.querySelector('[name="website"]').value) return;
-    const name = document.getElementById("cName").value.trim();
-    const body = document.getElementById("cBody").value.trim();
-    if (!name || !body) return;
-    const all = loadComments();
-    all.push({ id: Date.now(), parent_id: null, author_name: name, author_badge: document.getElementById("replyIdentity").value, body, created_at: "Just now (local prototype)" });
-    saveComments(all);
-    e.target.reset();
-    document.getElementById("topFormStatus").textContent = "Posted in prototype view ✓";
-    setTimeout(() => document.getElementById("topFormStatus").textContent = "", 3000);
-    renderComments();
+    const hp = e.target.querySelector('[name="website"]').value;
+    await submitComment({
+      slug: POST_SLUG,
+      parent_id: null,
+      author_name: document.getElementById("cName").value.trim(),
+      author_email: document.getElementById("cEmail").value.trim(),
+      body: document.getElementById("cBody").value.trim(),
+      website: hp
+    }, document.getElementById("topFormStatus"), e.target);
   });
 
   renderComments();
+  fetchComments();
 </script>
 </body>
 </html>
