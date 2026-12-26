@@ -911,10 +911,128 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid, .subsite-body, .business-grid, .pillars-grid, .support-grid {
+      .hero-grid, .subsite-body, .business-grid, .pillars-grid, .support-grid, .pricing-grid {
         grid-template-columns: 1fr;
       }
       nav.main-links { display: none; }
+    }
+    .pricing-section {
+      padding: 76px 0;
+      border-top: 1px solid var(--hairline);
+      background: var(--paper-alt);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 30px;
+    }
+    .pricing-card {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pricing-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+    }
+    .pricing-card-head h3 {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .pricing-channel-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      color: var(--vermilion);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: help;
+    }
+    .plan-tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .plan-tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--paper);
+      border: 1px solid rgba(17, 19, 21, 0.09);
+    }
+    .plan-tier-info strong {
+      font-size: 14px;
+      display: block;
+      color: var(--ink);
+    }
+    .plan-tier-info span {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      line-height: 1.4;
+    }
+    .plan-tier-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .plan-price-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+    .plan-buy-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .plan-buy-btn:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFFFF;
+    }
+    .pricing-mor-bar {
+      margin-top: 22px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--vermilion);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .pricing-mor-bar a {
+      color: var(--vermilion);
+      font-weight: 600;
+      text-decoration: underline;
     }
     @media (max-width: 640px) {
       .courier-tooltip { display: none; }
@@ -957,6 +1075,7 @@
     </a>
     <nav class="main-links">
       <a href="#portfolio">Apps &amp; Subsites</a>
+      <a href="#pricing">Pricing</a>
       <a href="/who-we-are">Who We Are</a>
       <a href="/blog">Journal</a>
       <a href="#philosophy">Philosophy</a>
@@ -1018,6 +1137,207 @@
       <div class="subsite-body" id="subsiteContent">
         <!-- Rendered dynamically by JS -->
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="kicker">TRANSPARENT STUDIO PRICING &amp; PLANS</span>
+        <h2>Clear Free Tiers. Fair Upgrades. Zero Hidden Surcharges.</h2>
+      </div>
+      <p style="max-width: 470px; color: var(--muted); font-size: 15px;">
+        Every product offers a meaningful free tier first. Paid web upgrades require an explicit pre-checkout agreement and are processed by <strong>Paddle.com</strong> (Merchant of Record).
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Wayfare Pricing -->
+      <article class="pricing-card">
+        <div class="pricing-card-head">
+          <div>
+            <h3>Wayfare</h3>
+            <p style="font-size: 13px; color: var(--muted);">Travel Itinerary Planner &amp; Offline Trip Companion</p>
+          </div>
+          <span class="pricing-channel-pill" title="Available on Web via Paddle Checkout and Android via Google Play Billing">Web &amp; Google Play</span>
+        </div>
+        <div class="plan-tier-list">
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>Free Starter</strong>
+              <span>5 single-city trips (1-yr), Personal ICE &amp; Driver Placards, single-user budget</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag">$0</span>
+              <a href="https://wayfare.notanotherai.studio" target="_blank" rel="noopener noreferrer" class="plan-buy-btn" style="background:transparent;color:var(--ink);" title="Launch Wayfare Web App for free">Open Free</a>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>60-Day Trip Pass</strong>
+              <span>2 multi-city trips (up to 15d · 3 cities), ad-free, Offline Cache, AI scanners &amp; group split</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="One-time non-renewing 60-day pass">$9.99</span>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_trip_60d')" title="Review Terms &amp; Immediate-Access Consent before Paddle Checkout">Buy Pass</button>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>Monthly Pro</strong>
+              <span>$3.99 1st month intro, then $4.99/mo · 1 multi-city trip/mo (up to 28d · 3 cities)</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="$3.99 first month introductory price, renews at $4.99/month until canceled">$4.99/mo</span>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_monthly_pro')" title="Review Terms &amp; Immediate-Access Consent before Paddle Checkout">Subscribe</button>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>Annual Pro</strong>
+              <span>$39.99 1st year intro, then $49.99/yr · Full offline &amp; AI travel suite year-round</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="$39.99 first year introductory price, renews at $49.99/year until canceled">$49.99/yr</span>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_annual_pro')" title="Review Terms &amp; Immediate-Access Consent before Paddle Checkout">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- WaySpeak Pricing -->
+      <article class="pricing-card">
+        <div class="pricing-card-head">
+          <div>
+            <h3>WaySpeak</h3>
+            <p style="font-size: 13px; color: var(--muted);">Live Voice Translator, Offline Phrasebook &amp; AI Menu Decoder</p>
+          </div>
+          <span class="pricing-channel-pill" title="Live Web Preview at wayspeak.ai.studio; Web Checkout via Paddle">Web Preview · Live</span>
+        </div>
+        <div class="plan-tier-list">
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>Free Explorer</strong>
+              <span>Unlimited Offline Phrasebook + 10 lifetime AI menu scans + 2-min live voice trial</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag">$0</span>
+              <a href="https://wayspeak.ai.studio" target="_blank" rel="noopener noreferrer" class="plan-buy-btn" style="background:transparent;color:var(--ink);" title="Try WaySpeak Free Explorer on the web">Try Free</a>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>7-Day Trip Pass</strong>
+              <span>100 Live Voice Mins + 200 AI Menu &amp; Sign Scans (launch price $7.49; reg. $9.99)</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="Launch pricing $7.49 one-time ($9.99 standard)">$7.49</span>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayspeak_trip_7d')" title="Review Terms &amp; Immediate-Access Consent before Paddle Checkout">Buy Pass</button>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>14-Day Global Pass</strong>
+              <span>220 Live Voice Mins + 350 AI Menu &amp; Sign Scans (launch price $11.99; reg. $14.99)</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="Launch pricing $11.99 one-time ($14.99 standard) with daily pacing protection">$11.99</span>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayspeak_global_14d')" title="Review Terms &amp; Immediate-Access Consent before Paddle Checkout">Buy Pass</button>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>Monthly Pro</strong>
+              <span>300 Live Voice Mins + 500 AI Menu &amp; Sign Scans/mo across 20 languages (reg. $19.99/mo)</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="Launch pricing $14.99/month ($19.99/month standard), cancel anytime">$14.99/mo</span>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayspeak_monthly_pro')" title="Review Terms &amp; Immediate-Access Consent before Paddle Checkout">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SecondLook AI Pricing -->
+      <article class="pricing-card">
+        <div class="pricing-card-head">
+          <div>
+            <h3>SecondLook AI</h3>
+            <p style="font-size: 13px; color: var(--muted);">Structured Multi-Angle Decision Intelligence Companion</p>
+          </div>
+          <span class="pricing-channel-pill" title="Distributed on Android via Google Play Billing consumable packs">Google Play</span>
+        </div>
+        <div class="plan-tier-list">
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>First Decision Report</strong>
+              <span>1 complete multi-angle decision briefing free to evaluate real-world fit &amp; risks</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag">$0</span>
+              <a href="https://play.google.com/store/apps/details?id=com.secondlook.ai.staging" target="_blank" rel="noopener noreferrer" class="plan-buy-btn" style="background:transparent;color:var(--ink);" title="Install SecondLook AI on Google Play">Google Play</a>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>5-Report Credit Pack</strong>
+              <span>5 complete evaluation reports · non-expiring stackable credits (no recurring subscription)</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="One-time consumable 5-report credit pack via Google Play Billing">$3.99</span>
+              <a href="https://play.google.com/store/apps/details?id=com.secondlook.ai.staging" target="_blank" rel="noopener noreferrer" class="plan-buy-btn" title="Purchase in-app via Google Play Billing">In-App Pack</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- FX & Metals Chart Analyzer Pricing -->
+      <article class="pricing-card">
+        <div class="pricing-card-head">
+          <div>
+            <h3>FX &amp; Metals Chart Analyzer</h3>
+            <p style="font-size: 13px; color: var(--muted);">Educational &amp; Analytical Chart Companion (No Financial Advice / No Live Execution)</p>
+          </div>
+          <span class="pricing-channel-pill" title="Currently in Private Beta; Web subscriptions opening post-beta via Paddle">Beta · Post-Beta Plans</span>
+        </div>
+        <div class="plan-tier-list">
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>Free Classic Mode</strong>
+              <span>BOS/CHoCH/S&amp;R structure, EMA 20/50/200, RSI/SAR/ATR, Macro Calendar &amp; Free alerts</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag">$0</span>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>Velocity Pro or Trade Desk</strong>
+              <span>Single specialist analytical mode + simulated paper blotter/replay or webhook alerts</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="Planned post-beta monthly tier">$19.00/mo</span>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('fx_goat_monthly')" title="Preview terms &amp; join post-beta launch queue">Preview</button>
+            </div>
+          </div>
+          <div class="plan-tier-row">
+            <div class="plan-tier-info">
+              <strong>All-Access Analytical Bundle</strong>
+              <span>All 5 educational modes (Classic, Velocity Pro, Trade Desk, OrderFlow Lens, TrendScreener)</span>
+            </div>
+            <div class="plan-tier-right">
+              <span class="plan-price-tag" title="Planned post-beta all-access monthly bundle">$29.00/mo</span>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('fx_bundle_monthly')" title="Preview terms &amp; join post-beta launch queue">Preview</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="pricing-mor-bar">
+      <strong>Billing, Taxes &amp; Refund Policy:</strong> Web orders are conducted by our online reseller and Merchant of Record, <strong>Paddle.com</strong>, which handles global VAT/sales-tax calculation, invoicing, and web billing inquiries. Native Android in-app purchases are processed by <strong>Google Play Billing</strong>. Unused web purchases are eligible for a <strong>14-day refund window</strong>; once immediate digital credits, scans, voice minutes, or passes are actively consumed, the 14-day change-of-mind withdrawal right is waived per your pre-checkout consent. Review our full <a href="/tos#refunds">Refund Policy</a>, <a href="/tos">Terms of Service</a>, and <a href="/privacy">Privacy Policy</a>.
     </div>
   </div>
 </section>
@@ -1174,6 +1494,7 @@
         <a href="/b2b" style="color: var(--ink); text-decoration: none; font-weight: 500;">B2B</a>
         <a href="/privacy" style="color: var(--ink); text-decoration: none; font-weight: 500;">Privacy Policy</a>
         <a href="/tos" style="color: var(--ink); text-decoration: none; font-weight: 500;">Terms of Service</a>
+        <a href="/tos#refunds" style="color: var(--ink); text-decoration: none; font-weight: 500;">Refund Policy</a>
         <span>YouTube: <a href="https://www.youtube.com/channel/UC-SDmdiScr8u6YFfWHSCLWQ" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 600;">Not Another AI Channel</a></span>
         <span>Support: <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Support%20Request" style="color: var(--ink); font-weight: 600;">support@notanotherai.studio</a></span>
       </div>
@@ -1639,12 +1960,23 @@
         ]
       };
     }
+    if (q.includes('price') || q.includes('pricing') || q.includes('plan') || q.includes('refund') || q.includes('paddle') || q.includes('billing') || q.includes('cost')) {
+      return {
+        text: 'All apps include a free tier first. Web checkouts are processed by Paddle.com (our Merchant of Record), with a 14-day refund window for unused purchases and clear pre-checkout consent for immediate digital credits/passes.',
+        actions: [
+          { label: 'View Pricing', href: '#pricing' },
+          { label: 'Refund Policy', href: '/tos#refunds' },
+          { label: 'Terms of Service', href: '/tos' }
+        ]
+      };
+    }
     if (q.includes('privacy') || q.includes('policy') || q.includes('tos') || q.includes('terms') || q.includes('legal') || q.includes('delete') || q.includes('copyright')) {
       return {
-        text: 'Our portfolio-wide Privacy Policy and Terms of Service cover notanotherai.studio, Wayfare, SecondLook AI, upcoming apps, and B2B portals.',
+        text: 'Our portfolio-wide Privacy Policy, Terms of Service, and Refund Policy cover notanotherai.studio, Wayfare, SecondLook AI, WaySpeak, upcoming apps, and B2B portals.',
         actions: [
-          { label: 'Privacy Policy', href: 'privacy.html' },
-          { label: 'Terms of Service', href: 'tos.html' }
+          { label: 'Privacy Policy', href: '/privacy' },
+          { label: 'Terms of Service', href: '/tos' },
+          { label: 'Refund Policy', href: '/tos#refunds' }
         ]
       };
     }
@@ -1748,5 +2080,6 @@
     }
   });
 </script>
+<script src="/assets/js/paddle-billing.js"></script>
 </body>
 </html>
