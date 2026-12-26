@@ -293,7 +293,7 @@
         </label>
         <label class="nai-cw-check" id="naiCwImmWrap" for="naiCwImmBox">
           <input type="checkbox" id="naiCwImmBox" />
-          <span>I request immediate digital access/credit delivery and understand that once I begin using or consuming digital credits, scans, voice minutes, or pass features, my 14-day statutory withdrawal right is waived (unused purchases remain eligible within 14 days).</span>
+          <span>I expressly request immediate digital performance/credit delivery and acknowledge that once I begin using or consuming digital credits, scans, voice minutes, or pass features, my 14-day statutory withdrawal right is lost (per <em>EU Directive 2011/83/EU Art. 16(m)</em>, <em>UK Consumer Contracts Regs 2013 Reg. 37</em>, and the <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">Paddle Checkout Buyer Terms</a>; unused purchases remain eligible within 14 days).</span>
         </label>
         <div class="nai-cw-legal-note">
           <strong>Merchant of Record &amp; Trademarks Notice:</strong> Web orders are processed by our online reseller and Merchant of Record, <strong>Paddle.com</strong>, which handles tax/VAT invoicing and billing inquiries. All third-party trademarks (including Paddle and Google Play) belong to their respective owners and do not imply affiliation or endorsement.
