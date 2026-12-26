@@ -939,6 +939,7 @@
     <nav class="main-links">
       <a href="#portfolio">Apps &amp; Subsites</a>
       <a href="/who-we-are">Who We Are</a>
+      <a href="/blog">Journal</a>
       <a href="#philosophy">Philosophy</a>
       <a href="#support">App Support</a>
       <a href="/b2b">B2B &amp; White-Label</a>
@@ -1071,7 +1072,7 @@
         <select id="appSelect" onchange="updateSubjectPreview()">
           <option value="Wayfare">Wayfare (Travel Itinerary Planner)</option>
           <option value="SecondLook">SecondLook (Decision Intelligence)</option>
-          <option value="WaySpeak">WaySpeak (Upcoming — Travel Translator)</option>
+          <option value="WaySpeak">WaySpeak (Live Web Preview — Travel Translator)</option>
           <option value="PayBrim">PayBrim (Upcoming — Budgeting App)</option>
           <option value="FX & Metals Chart Analyzer">FX &amp; Metals Chart Analyzer (Upcoming)</option>
           <option value="Not Another AI">General / Licensing / Partnership</option>
@@ -1150,6 +1151,7 @@
       </div>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
         <a href="/who-we-are" style="color: var(--ink); text-decoration: none; font-weight: 500;">Who We Are</a>
+        <a href="/blog" style="color: var(--ink); text-decoration: none; font-weight: 500;">Journal</a>
         <a href="/b2b" style="color: var(--ink); text-decoration: none; font-weight: 500;">B2B</a>
         <a href="/privacy" style="color: var(--ink); text-decoration: none; font-weight: 500;">Privacy Policy</a>
         <a href="/tos" style="color: var(--ink); text-decoration: none; font-weight: 500;">Terms of Service</a>
@@ -1273,8 +1275,8 @@
       upcomingApps: [
         {
           name: "WaySpeak",
-          status: "Coming Soon",
-          intro: "Live two-way speech translation paired with offline phrasebooks and instant camera sign and menu decoding for confident global travel."
+          status: "Live Web Preview · Play Prep",
+          intro: "Sister app to WayFare — two-way live voice translation (Face-to-Face 180° table mode), offline phrasebooks, and AI camera menu &amp; sign decoding with allergen alerts and currency conversion across 4 starter packs and 20 online languages. <a href=\"https://wayspeak.ai.studio\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#60a5fa;text-decoration:underline;font-weight:600;\">Open Web Preview →</a>"
         },
         {
           name: "PayBrim",
@@ -1574,9 +1576,10 @@
     }
     if (q.includes('wayspeak') || q.includes('translate') || q.includes('language') || q.includes('menu')) {
       return {
-        text: 'WaySpeak is currently in our Upcoming Pipeline — live speech translation, offline phrasebooks, and camera menu decoding. For updates, reach support@notanotherai.studio.',
+        text: 'WaySpeak (sister app to WayFare) is live in Web Preview at wayspeak.ai.studio — featuring two-way voice translation, Face-to-Face 180° mode, offline phrasebooks, and AI menu/sign decoding with allergen & currency notes.',
         actions: [
-          { label: 'View Upcoming', onClick: () => jumpToApp('upcoming') },
+          { label: 'Open Web Preview', href: 'https://wayspeak.ai.studio' },
+          { label: 'View Pipeline', onClick: () => jumpToApp('upcoming') },
           { label: 'Email Studio', href: 'mailto:wayspeak@notanotherai.studio?subject=%5BWaySpeak%5D%20Early%20Access%20Inquiry' }
         ]
       };
@@ -1605,6 +1608,15 @@
         actions: [
           { label: 'View Upcoming', onClick: () => jumpToApp('upcoming') },
           { label: 'Early Access Email', href: 'mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Early%20Access%20%26%20Licensing' }
+        ]
+      };
+    }
+    if (q.includes('blog') || q.includes('journal') || q.includes('article') || q.includes('japan') || q.includes('kyoto') || q.includes('field note')) {
+      return {
+        text: 'Read our Studio Journal for practical essays from our AI personas and WayFare route guides—including 7 Days in Tokyo, Lake Kawaguchiko & Kyoto.',
+        actions: [
+          { label: 'Open Journal', href: 'blog.html' },
+          { label: 'Read Japan Guide', href: 'blog/7-days-tokyo-kawaguchiko-kyoto.html' }
         ]
       };
     }
