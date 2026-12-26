@@ -1073,6 +1073,7 @@
           <option value="SecondLook">SecondLook (Decision Intelligence)</option>
           <option value="WaySpeak">WaySpeak (Upcoming — Travel Translator)</option>
           <option value="PayBrim">PayBrim (Upcoming — Budgeting App)</option>
+          <option value="FX & Metals Chart Analyzer">FX &amp; Metals Chart Analyzer (Upcoming)</option>
           <option value="Not Another AI">General / Licensing / Partnership</option>
         </select>
       </div>
@@ -1206,6 +1207,7 @@
     "Wayfare": "wayfare@notanotherai.studio",
     "WaySpeak": "wayspeak@notanotherai.studio",
     "PayBrim": "paybrim@notanotherai.studio",
+    "FX & Metals Chart Analyzer": "support@notanotherai.studio",
     "Not Another AI": "support@notanotherai.studio"
   };
 
@@ -1278,6 +1280,11 @@
           name: "PayBrim",
           status: "Coming Soon",
           intro: "Calm, paycheck-first budgeting that organizes allocations, tracks daily spending, and keeps recurring commitments clear without spreadsheet fatigue."
+        },
+        {
+          name: "FX & Metals Chart Analyzer",
+          status: "Beta / Coming Soon",
+          intro: "Standalone chart analysis and alert companion for XAUUSD (Gold), XAGUSD (Silver), and major Forex pairs—built for education and decision support, not automated trading.<br><strong>Modes:</strong> <em>Free</em> (pivots, BOS/CHoCH, S/R, EMA/RSI/ATR), <em>GOAT</em> (enhanced confluence &amp; alerts), <em>Trade Skill</em> (simulated paper blotter &amp; replay backtest), and <em>Footprint</em> (OHLCV-derived order-flow view)."
         }
       ],
       bullets: [
@@ -1583,9 +1590,18 @@
         ]
       };
     }
+    if (q.includes('fx') || q.includes('metal') || q.includes('gold') || q.includes('silver') || q.includes('xau') || q.includes('forex') || q.includes('chart') || q.includes('goat') || q.includes('footprint') || q.includes('trade skill')) {
+      return {
+        text: 'FX & Metals Chart Analyzer is in our Upcoming Pipeline (XAUUSD, XAGUSD & major Forex). Modes: Free, GOAT, Trade Skill (paper trading), and Footprint (estimated OHLCV order flow). For analysis & education only — not financial advice.',
+        actions: [
+          { label: 'View Upcoming', onClick: () => jumpToApp('upcoming') },
+          { label: 'Terms & Disclaimer', href: 'tos.html' }
+        ]
+      };
+    }
     if (q.includes('upcoming') || q.includes('pipeline') || q.includes('coming')) {
       return {
-        text: 'Coming next from Not Another AI Studio: WaySpeak (live travel translation) and PayBrim (calm paycheck-first budgeting).',
+        text: 'Coming next from Not Another AI Studio: WaySpeak (live travel translation), PayBrim (calm paycheck-first budgeting), and FX & Metals Chart Analyzer (Gold, Silver & Forex chart analysis).',
         actions: [
           { label: 'View Upcoming', onClick: () => jumpToApp('upcoming') },
           { label: 'Early Access Email', href: 'mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20Early%20Access%20%26%20Licensing' }

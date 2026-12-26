@@ -206,7 +206,7 @@
         <li>The main studio website (<code>notanotherai.studio</code>), including B2B and Who We Are pages, and the on-site <strong>Dispatch Courier</strong> helper widget.</li>
         <li><strong>Wayfare</strong> (<code>wayfare.notanotherai.studio</code>) — travel itinerary planner and companion.</li>
         <li><strong>SecondLook AI</strong> (Android / Google Play) — structured decision-intelligence app.</li>
-        <li>Upcoming studio products, including <strong>WaySpeak</strong> and <strong>PayBrim</strong> (covered upon release and reconciled prior to launch).</li>
+        <li>Upcoming studio products, including <strong>WaySpeak</strong>, <strong>PayBrim</strong>, and <strong>FX &amp; Metals Chart Analyzer</strong> (covered upon release and reconciled prior to launch).</li>
         <li><strong>B2B / Custom Client Portals &amp; White-Label Deployments</strong> (such as <strong>IPPL TREX</strong>), except where a separate written Data Processing Agreement (DPA) or client-owned privacy notice governs the client’s employee or end-user data.</li>
       </ul>
       <div class="callout">
@@ -258,6 +258,11 @@
             <td><a href="mailto:paybrim@notanotherai.studio">paybrim@notanotherai.studio</a></td>
           </tr>
           <tr>
+            <td><strong>FX &amp; Metals Chart Analyzer</strong><br><small>Beta / Upcoming</small></td>
+            <td>Selected pairs, timeframes, indicator/alert preferences, alert history, and simulated paper-trade entries; optional access-request info (name, contact, requested modes, and alert destination such as <code>ntfy.sh</code> topic or Discord webhook). User-supplied API keys/webhooks on local Windows installs are encrypted with DPAPI and masked in responses.</td>
+            <td><a href="mailto:support@notanotherai.studio">support@notanotherai.studio</a></td>
+          </tr>
+          <tr>
             <td><strong>B2B / Custom Portals</strong><br><small>(e.g., IPPL TREX)</small></td>
             <td>For custom enterprise deployments, the client organization generally acts as the <em>Data Controller</em> and determines employee account provisioning, retention, and internal policies. Not Another AI Studio acts as a <em>Service Provider / Processor</em> under applicable written terms.</td>
             <td><a href="mailto:support@notanotherai.studio">support@notanotherai.studio</a></td>
@@ -301,7 +306,8 @@
         <li><strong>Hosting, CDN &amp; Security:</strong> Cloudflare (Workers / static assets / DNS / protection).</li>
         <li><strong>App Backend, Auth &amp; Database:</strong> Google Firebase / Google Cloud (where used by an app).</li>
         <li><strong>AI Inference Providers:</strong> Google Gemini / cloud AI APIs solely to fulfill your requested outputs.</li>
-        <li><strong>Distribution &amp; Billing:</strong> Google Play (and any authorized payment processors/stores added later).</li>
+        <li><strong>Distribution &amp; Billing:</strong> Google Play, <strong>Paddle</strong>, or <strong>Lemon Squeezy</strong> (where enabled for a product), which process payment card details directly—we never store card numbers.</li>
+        <li><strong>Market Data &amp; Alert Integrations (FX &amp; Metals Chart Analyzer):</strong> Yahoo Finance, optional user-supplied Twelve Data keys or TradingView webhooks, Forex Factory economic calendar, and user-configured alert destinations (<code>ntfy.sh</code>, Discord, Telegram, or custom webhooks).</li>
         <li><strong>Fonts &amp; Media:</strong> Google Fonts (on web pages) and embedded/linked third-party media such as YouTube when you choose to follow an external link.</li>
         <li><strong>Legal Requirements:</strong> When required by law, valid legal process, or to protect the safety, rights, or property of users, our studio, or the public.</li>
       </ul>
@@ -310,7 +316,7 @@
     <section id="cookies">
       <h2>7. Cookies &amp; Local Storage</h2>
       <p>
-        The main studio website (<code>notanotherai.studio</code>) does not use invasive third-party advertising trackers or behavioral ad cookies. Our web apps and pages may use essential browser storage (<code>localStorage</code>, session tokens, or security cookies) strictly to maintain sign-in state, remember UI preferences (such as selected tabs or units), and protect against abuse. You can clear or block browser storage at any time in your browser settings, though some app features may stop working properly.
+        The main studio website (<code>notanotherai.studio</code>) does not use invasive third-party advertising trackers or behavioral ad cookies. Our web apps and pages may use essential browser storage (<code>localStorage</code>, session tokens such as <code>fx_beta_token</code> on FX &amp; Metals Chart Analyzer, or security cookies) strictly to maintain sign-in state, remember UI preferences (such as selected tabs or units), and protect against abuse. You can clear or block browser storage at any time in your browser settings, though some app features may stop working properly.
       </p>
     </section>
 
