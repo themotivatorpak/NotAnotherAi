@@ -1153,7 +1153,7 @@
       </p>
     </div>
 
-    <div class="pricing-grid">
+    <div class="pricing-grid" id="studioPricingGrid">
       <!-- Wayfare Pricing -->
       <article class="pricing-card">
         <div class="pricing-card-head">
@@ -1207,7 +1207,8 @@
         </div>
       </article>
 
-      <!-- WaySpeak Pricing -->
+      <!-- Staged Pricing: WaySpeak (hidden from visitors; flip NAI_PRICING_VISIBILITY.wayspeak = true in code when ready) -->
+      <template id="stagedPricingCard-wayspeak">
       <article class="pricing-card">
         <div class="pricing-card-head">
           <div>
@@ -1259,6 +1260,7 @@
           </div>
         </div>
       </article>
+      </template>
 
       <!-- SecondLook AI Pricing -->
       <article class="pricing-card">
@@ -1293,7 +1295,8 @@
         </div>
       </article>
 
-      <!-- FX & Metals Chart Analyzer Pricing -->
+      <!-- Staged Pricing: FX & Metals Chart Analyzer (hidden from visitors; flip NAI_PRICING_VISIBILITY.fx_analyzer = true in code when ready) -->
+      <template id="stagedPricingCard-fx_analyzer">
       <article class="pricing-card">
         <div class="pricing-card-head">
           <div>
@@ -1334,6 +1337,7 @@
           </div>
         </div>
       </article>
+      </template>
     </div>
 
     <div class="pricing-mor-bar">
@@ -2079,6 +2083,17 @@
       closeCourier();
     }
   });
+
+  // Developer-only launch flags (NOT rendered as any visitor UI toggle; set true in code when ready)
+  const NAI_PRICING_VISIBILITY = { wayspeak: false, fx_analyzer: false };
+  const pricingGridEl = document.getElementById('studioPricingGrid');
+  if (pricingGridEl) {
+    Object.entries(NAI_PRICING_VISIBILITY).forEach(([key, isLive]) => {
+      if (!isLive) return;
+      const tpl = document.getElementById('stagedPricingCard-' + key);
+      if (tpl && tpl.content) pricingGridEl.appendChild(tpl.content.cloneNode(true));
+    });
+  }
 </script>
 <script src="/assets/js/paddle-billing.js"></script>
 </body>

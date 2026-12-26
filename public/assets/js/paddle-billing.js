@@ -57,6 +57,7 @@
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
       wayspeak_trip_7d: {
+        enabled: false, // Developer-only flag: set true when WaySpeak live billing launches
         app: "wayspeak",
         appName: "WaySpeak",
         plan: "trip_7d",
@@ -68,6 +69,7 @@
         fallbackUrl: "https://wayspeak.ai.studio"
       },
       wayspeak_global_14d: {
+        enabled: false, // Developer-only flag: set true when WaySpeak live billing launches
         app: "wayspeak",
         appName: "WaySpeak",
         plan: "global_14d",
@@ -79,6 +81,7 @@
         fallbackUrl: "https://wayspeak.ai.studio"
       },
       wayspeak_monthly_pro: {
+        enabled: false, // Developer-only flag: set true when WaySpeak live billing launches
         app: "wayspeak",
         appName: "WaySpeak",
         plan: "monthly_pro",
@@ -90,6 +93,7 @@
         fallbackUrl: "https://wayspeak.ai.studio"
       },
       fx_goat_monthly: {
+        enabled: false, // Developer-only flag: set true when FX Analyzer exits beta
         app: "fx_analyzer",
         appName: "FX & Metals Chart Analyzer",
         plan: "goat",
@@ -101,6 +105,7 @@
         fallbackUrl: "mailto:support@notanotherai.studio?subject=%5BFX%20Analyzer%5D%20Beta%20%26%20Launch%20Waitlist"
       },
       fx_bundle_monthly: {
+        enabled: false, // Developer-only flag: set true when FX Analyzer exits beta
         app: "fx_analyzer",
         appName: "FX & Metals Chart Analyzer",
         plan: "bundle",
@@ -393,8 +398,8 @@
   function openCheckoutGate(skuKey, userContext) {
     const cfg = getConfig();
     const item = cfg.prices[skuKey];
-    if (!item) {
-      console.warn("[NAIBilling] Unknown SKU:", skuKey);
+    if (!item || item.enabled === false) {
+      console.warn("[NAIBilling] SKU unavailable or not yet enabled:", skuKey);
       return;
     }
     activeSkuKey = skuKey;
