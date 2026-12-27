@@ -289,14 +289,14 @@
         </div>
         <label class="nai-cw-check" for="naiCwTosBox">
           <input type="checkbox" id="naiCwTosBox" />
-          <span>I have read and agree to the <a href="${cfg.urls.tos}" target="_blank" rel="noopener noreferrer">Terms of Service</a>, <a href="${cfg.urls.privacy}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>, and <a href="${cfg.urls.refunds}" target="_blank" rel="noopener noreferrer">Refund Policy</a>.</span>
+          <span>I have read and agree to the <a href="${cfg.urls.tos}" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="${cfg.urls.privacy}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
         </label>
         <label class="nai-cw-check" id="naiCwImmWrap" for="naiCwImmBox">
           <input type="checkbox" id="naiCwImmBox" />
-          <span>I expressly request immediate digital performance/credit delivery and acknowledge that once I begin using or consuming digital credits, scans, voice minutes, or pass features, my 14-day statutory withdrawal right is lost (per <em>EU Directive 2011/83/EU Art. 16(m)</em>, <em>UK Consumer Contracts Regs 2013 Reg. 37</em>, and the <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">Paddle Checkout Buyer Terms</a>; unused purchases remain eligible within 14 days).</span>
+          <span>I agree to the <a href="${cfg.urls.refunds}" target="_blank" rel="noopener noreferrer">Refund Policy</a> and request immediate digital access (acknowledging the 14-day withdrawal right ends once credits or features are used).</span>
         </label>
         <div class="nai-cw-legal-note">
-          <strong>Merchant of Record &amp; Trademarks Notice:</strong> Web orders are processed by our online reseller and Merchant of Record, <strong>Paddle.com</strong>, which handles tax/VAT invoicing and billing inquiries. All third-party trademarks (including Paddle and Google Play) belong to their respective owners and do not imply affiliation or endorsement.
+          Web orders are processed by <strong>Paddle.com</strong> as Merchant of Record. Full statutory &amp; trademark disclosures are detailed in our linked Terms.
         </div>
         <div class="nai-cw-status" id="naiCwStatus"></div>
         <div class="nai-cw-actions">
