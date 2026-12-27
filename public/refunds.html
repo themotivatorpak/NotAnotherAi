@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Policy — Not Another AI Studio (notanotherai.studio)</title>
+  <meta name="description" content="Official Refund Policy for Not Another AI Studio web checkouts (Paddle Merchant of Record) and mobile app purchases (Google Play Billing)." />
+  <link rel="canonical" href="https://notanotherai.studio/refunds" />
+  <meta name="theme-color" content="#111315" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/nai-logo-master.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111315;
+      --vermilion: #D94E28;
+      --paper: #F7F6F2;
+      --paper-alt: #EFECE6;
+      --muted: #4A4E54;
+      --hairline: rgba(17, 19, 21, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 246, 242, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; gap: 16px;
+    }
+    .brand-lockup {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--ink);
+    }
+    .brand-lockup img { height: 38px; width: auto; display: block; }
+    .brand-name { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+    nav.main-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+    nav.main-links a { text-decoration: none; color: var(--ink); opacity: 0.84; }
+    nav.main-links a:hover, nav.main-links a.active { opacity: 1; color: var(--vermilion); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 6px; font-size: 13.5px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    }
+    .btn:hover { background: var(--vermilion); border-color: var(--vermilion); color: #FFFFFF; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--vermilion);
+      display: inline-block; margin-bottom: 12px;
+    }
+    .doc-hero { padding: 54px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .doc-hero h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 12px; }
+    .doc-meta {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+    }
+    .meta-pill {
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 999px;
+      padding: 4px 12px; color: var(--ink);
+    }
+    .meta-pill strong { color: var(--vermilion); }
+    .doc-body { padding: 40px 0 68px; }
+    .doc-body section { padding: 24px 0; border-bottom: 1px solid var(--hairline); }
+    .doc-body section:first-child { padding-top: 0; }
+    .doc-body section:last-child { border-bottom: none; }
+    .doc-body h2 { font-size: 21px; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .doc-body p { color: #262A30; font-size: 14.5px; margin-bottom: 12px; }
+    .doc-body ul { margin: 8px 0 14px 20px; font-size: 14.5px; color: #262A30; }
+    .doc-body li { margin-bottom: 6px; }
+    .doc-body a { color: var(--vermilion); }
+    .callout {
+      background: #FFFFFF; border: 1px solid var(--hairline); border-left: 3px solid var(--vermilion);
+      border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 14px;
+    }
+    footer {
+      background: var(--paper-alt); border-top: 1px solid var(--hairline);
+      padding: 36px 0; font-size: 13px; color: var(--muted);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+    }
+    .footer-mark { width: 32px; height: auto; display: block; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .footer-links a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--vermilion); }
+    .footer-legal {
+      width: 100%; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px;
+    }
+    @media (max-width: 820px) { nav.main-links { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-inner">
+    <a href="/" class="brand-lockup">
+      <img src="assets/brand/nai-logo-master.svg" alt="Not Another AI monogram" />
+      <span class="brand-name">Not another AI</span>
+    </a>
+    <nav class="main-links">
+      <a href="/">Home &amp; Pricing</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/tos">Terms of Service</a>
+      <a href="/refunds" class="active">Refund Policy</a>
+    </nav>
+    <a href="mailto:support@notanotherai.studio?subject=%5BRefund%20%2F%20Billing%5D%20Request" class="btn">Billing Support</a>
+  </div>
+</header>
+
+<section class="doc-hero">
+  <div class="container">
+    <span class="kicker">PORTFOLIO-WIDE BILLING &amp; CONSUMER RIGHTS POLICY</span>
+    <h1>Refund &amp; Cancellation Policy</h1>
+    <p style="max-width: 720px; color: var(--muted); font-size: 16px;">
+      This Refund Policy governs web subscriptions, trip passes, and digital purchases across <strong>Not Another AI Studio</strong> (operated as an independent sole-proprietor software studio trading as <strong>Not Another AI Studio</strong> at <code>notanotherai.studio</code>), harmonized with Section 7 of our <a href="/tos#refunds" style="color:var(--vermilion);">Terms of Service</a>.
+    </p>
+    <div class="doc-meta">
+      <span class="meta-pill"><strong>Version:</strong> 1.5</span>
+      <span class="meta-pill"><strong>Effective Date:</strong> December 26, 2026</span>
+      <span class="meta-pill"><strong>Last Updated:</strong> December 27, 2026</span>
+    </div>
+  </div>
+</section>
+
+<main class="container doc-body">
+  <section id="mor">
+    <h2>1. Merchant of Record &amp; Payment Processors</h2>
+    <div class="callout">
+      <strong>Web Orders (Paddle.com):</strong> Our web checkout order process is conducted by our online reseller and Merchant of Record, <strong>Paddle.com</strong>, governed by the <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">Paddle Checkout Buyer Terms</a> and <a href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noopener noreferrer">Paddle Refund Policy</a>. Paddle.com provides customer service inquiries for web billing and handles returns, invoicing, and global sales tax / VAT compliance.
+    </div>
+    <p>
+      <strong>Mobile In-App Purchases (Google Play):</strong> Purchases completed directly inside Android applications are processed by <strong>Google Play Billing</strong> and governed by the <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play Refund Policy</a>.
+    </p>
+  </section>
+
+  <section id="fourteen-day-window">
+    <h2>2. 14-Day Refund Window (Unused Web Purchases)</h2>
+    <p>
+      In accordance with statutory consumer withdrawal laws and the <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">Paddle Checkout Buyer Terms</a>, for web purchases processed through <strong>Paddle</strong> you may request a full refund within <strong>14 calendar days</strong> of the initial transaction date provided that:
+    </p>
+    <ul>
+      <li>The purchased digital credit pack, trip pass, or subscription quota has <strong>not yet been used or consumed</strong>; or</li>
+      <li>A verified technical defect prevents you from accessing the purchased product (and as otherwise required by mandatory local consumer-protection law).</li>
+    </ul>
+    <p>
+      <strong>How to Request a Refund:</strong> Submit your request directly through Paddle’s buyer portal at <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">paddle.net</a> (or via the receipt link emailed at checkout), or email our billing desk at <a href="mailto:support@notanotherai.studio?subject=%5BRefund%20Request%5D">support@notanotherai.studio</a> with your order email / transaction ID.
+    </p>
+  </section>
+
+  <section id="immediate-digital-performance">
+    <h2>3. Immediate Digital Performance &amp; Consumed Credits / Passes</h2>
+    <p>
+      Because AI credit packs, evaluation reports, menu/sign scans, live translation minutes, and immediate-access passes are non-tangible digital content/services incurring real-time compute delivery upon execution, immediate digital performance is governed by:
+    </p>
+    <ul>
+      <li><strong>European Union:</strong> <em>Directive 2011/83/EU on Consumer Rights</em> (as amended by <em>Directive (EU) 2019/2161</em>), <strong>Article 16(m)</strong> (exception to the 14-day right of withdrawal for digital content not supplied on a tangible medium once performance has begun with the consumer’s prior express consent and acknowledgment of loss of the withdrawal right) and <strong>Article 16(a)</strong>;</li>
+      <li><strong>United Kingdom:</strong> <em>The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013</em>, <strong>Regulation 37</strong> (loss of 14-day right to cancel upon supply of digital content before the end of the cancellation period following express consent and acknowledgment); and</li>
+      <li><strong>Paddle Checkout Buyer Terms (<em>Consumer Right to Cancel — Digital Content</em>):</strong> <em>“Where a Product is digital content which is immediately made available, by downloading or otherwise acquiring the Product, you consent to immediate performance of this Agreement and acknowledge that you will lose your right of withdrawal from this Agreement once the download or applicable transmission of the digital content has begun.”</em></li>
+    </ul>
+    <p>
+      Accordingly, when you tick our unchecked-by-default pre-checkout immediate-access consent box and begin using or consuming digital credits, scans, voice minutes, or Pro/Trip Pass features, <strong>your 14-day statutory change-of-mind withdrawal right is legally waived for consumed digital entitlements</strong>.
+    </p>
+  </section>
+
+  <section id="subscriptions-cancellations">
+    <h2>4. Recurring Subscriptions &amp; Cancellations</h2>
+    <ul>
+      <li>Auto-renewing subscriptions (Monthly or Annual Pro) may be canceled at any time prior to the next renewal date via your Paddle buyer receipt/portal link (for web subscriptions) or Google Play Subscriptions settings (for Android subscriptions).</li>
+      <li>Canceled subscriptions remain active through the end of the current paid billing cycle without further recurring charges.</li>
+    </ul>
+  </section>
+
+  <section id="anti-abuse">
+    <h2>5. Anti-Abuse &amp; Entitlement Revocation</h2>
+    <p>
+      Consistent with the <a href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noopener noreferrer">Paddle Global Refund Policy</a> (<em>“Refunds will not be issued where there is evidence of fraud, refund abuse, or other manipulative behaviour”</em>), refunds are not issued where usage telemetry demonstrates automated quota/token draining or repeat refund abuse. Upon any approved refund, dispute, or chargeback, remaining credits, passes, and paid tier entitlements linked to that transaction are revoked immediately.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>6. Billing &amp; Refund Contact</h2>
+    <ul>
+      <li><strong>Paddle Web Buyer Support:</strong> <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">https://paddle.net</a></li>
+      <li><strong>Not Another AI Studio Billing Desk:</strong> <a href="mailto:support@notanotherai.studio?subject=%5BBilling%20%2F%20Refund%20Inquiry%5D">support@notanotherai.studio</a></li>
+      <li><strong>Wayfare Support:</strong> <a href="mailto:wayfare@notanotherai.studio">wayfare@notanotherai.studio</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="assets/brand/nai-logo-master.svg" alt="Not Another AI monogram" class="footer-mark" />
+        <div>
+          <strong style="color: var(--ink);">Not Another AI</strong> (notanotherai.studio)<br>
+          <span>Don’t build AI for the sake of AI. Build things that matter and drive growth.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/tos">Terms of Service</a>
+        <a href="/refunds">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>&copy; 2026 Not Another AI Studio. All rights reserved.</span>
+      <span>Refund Policy v1.5 &middot; Last updated December 27, 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
