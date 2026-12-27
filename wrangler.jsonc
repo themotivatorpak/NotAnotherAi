@@ -13,8 +13,16 @@
       "database_id": "6be5230f-90aa-46dc-ad95-204e78b406f6"
     }
   ],
+  "triggers": {
+    "crons": [
+      "0 4 * * *"
+    ]
+  },
   "observability": {
     "enabled": true,
+    "logs": {
+      "enabled": true
+    },
     "traces": {
       "enabled": true
     }

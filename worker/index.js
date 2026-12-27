@@ -2,12 +2,14 @@
  * Not Another AI Studio — Cloudflare Worker Entry Point
  * Routes:
  *   GET  /api/news?...            -> Live cached RSS proxy (Industry Radar, $0 cost)
- *   *    /api/comments...         -> Native D1 comments API (once env.COMMENTS_DB is bound)
+ *   *    /api/comments...         -> Native D1 comments API + 1-Click Signed Moderation Bot
  *   POST /api/webhooks/paddle     -> Verified Paddle Billing webhook & refund-clawback receiver
  *   *    /*                       -> Static assets from ./public (env.ASSETS)
+ * Scheduled Cron:
+ *   0 4 * * * (9:00 AM PKT)       -> Quiet D1 pending-comment digest (silent when 0 pending)
  */
 import { handleNewsRequest } from "./news-api.js";
-import { handleCommentsRequest } from "./comments-api.js";
+import { handleCommentsRequest, runPendingCommentsDigest } from "./comments-api.js";
 import { handlePaddleWebhookRequest } from "./paddle-webhooks.js";
 
 export default {
@@ -40,5 +42,9 @@ export default {
     }
 
     return env.ASSETS.fetch(request);
+  },
+
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(runPendingCommentsDigest(env, controller?.cron || "0 4 * * *"));
   }
 };
