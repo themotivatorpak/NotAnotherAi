@@ -80,6 +80,7 @@
       font-size: 19px;
       font-weight: 600;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
     .brand-sub {
       font-size: 9px;
@@ -91,15 +92,21 @@
     nav.main-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       font-size: 14px;
       font-weight: 500;
+      white-space: nowrap;
     }
     nav.main-links a {
       text-decoration: none;
       color: var(--ink);
       opacity: 0.84;
       transition: opacity 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-inner > .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     nav.main-links a:hover {
       opacity: 1;
@@ -1074,15 +1081,15 @@
       <span class="brand-name">Not another AI</span>
     </a>
     <nav class="main-links">
-      <a href="#portfolio">Apps &amp; Subsites</a>
+      <a href="#portfolio">Apps</a>
       <a href="#pricing">Pricing</a>
       <a href="/who-we-are">Who We Are</a>
       <a href="/blog">Journal</a>
       <a href="#philosophy">Philosophy</a>
-      <a href="#support">App Support</a>
-      <a href="/b2b">B2B &amp; White-Label</a>
+      <a href="#support">Support</a>
+      <a href="/b2b">B2B</a>
     </nav>
-    <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20General%20Inquiry" class="btn btn-primary">support@notanotherai.studio</a>
+    <a href="mailto:support@notanotherai.studio?subject=%5BNot%20Another%20AI%5D%20General%20Inquiry" class="btn btn-primary" title="support@notanotherai.studio">Contact</a>
   </div>
 </header>
 
