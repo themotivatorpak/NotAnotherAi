@@ -1,13 +1,11 @@
 /**
- * Not Another AI Studio — Shared Paddle Billing & Pre-Checkout Clickwrap Gate
+ * Not Another AI — Shared Paddle Billing & Pre-Checkout Clickwrap Gate
  *
- * Reusable across notanotherai.studio, Wayfare, WaySpeak, and future web apps.
+ * Self-serve consumer software products only: Wayfare & SecondLook AI.
  * Enforces:
- *   1. Unchecked-by-default Terms / Privacy / Refund Policy clickwrap agreement.
- *   2. Unchecked-by-default Immediate Digital Performance consent (waiving 14-day
- *      statutory change-of-mind withdrawal once digital credits/passes are used).
- *   3. Third-party trademarks & Paddle Merchant-of-Record disclosure.
- *   4. Injects policyVersion + ISO consent timestamps directly into Paddle customData
+ *   1. Unchecked-by-default 1-liner Terms / Privacy / Plain 14-Day Refund Policy clickwrap agreement.
+ *   2. Paddle Merchant-of-Record disclosure & plain 14-day full refund guarantee (no usage waiver).
+ *   3. Injects policyVersion + ISO consent timestamp directly into Paddle customData
  *      so every Paddle transaction & webhook carries permanent audit proof.
  */
 (function (global) {
@@ -16,11 +14,11 @@
   const DEFAULT_CONFIG = {
     environment: "production", // "sandbox" | "production"
     clientToken: "", // Paste Paddle client-side token (live_... or test_...) once approved
-    policyVersion: "v1.5-2026-12-26",
+    policyVersion: "v1.6-2026-12-28",
     urls: {
       tos: "https://notanotherai.studio/tos",
       privacy: "https://notanotherai.studio/privacy",
-      refunds: "https://notanotherai.studio/tos#refunds"
+      refunds: "https://notanotherai.studio/refunds"
     },
     prices: {
       wayfare_trip_60d: {
@@ -29,8 +27,7 @@
         plan: "trip_60d",
         label: "Wayfare — 60-Day Trip Pass",
         priceDisplay: "$9.99 one-time (60 days, non-renewing)",
-        summary: "2 multi-city trips (up to 15 days, 3 cities), 100% ad-free, Offline Cache & Airplane Mode, AI planners/scanners, Group Expense Splitting & PDF exports.",
-        immediateDigital: true,
+        summary: "2 multi-city trips (up to 15 days, 3 cities), 100% ad-free, Offline Cache & Airplane Mode, AI planners/scanners, Group Expense Splitting & PDF exports. Covered by our plain 14-day refund policy.",
         priceId: "", // Paste Paddle pri_... ID here
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
@@ -40,8 +37,7 @@
         plan: "monthly_pro",
         label: "Wayfare — Monthly Pro",
         priceDisplay: "$3.99 first month intro, then $4.99/month",
-        summary: "Auto-renewing monthly Pro access (1 multi-city trip/month up to 28 days & 3 cities, full offline & AI travel suite, cancel anytime).",
-        immediateDigital: true,
+        summary: "Auto-renewing monthly Pro access (1 multi-city trip/month up to 28 days & 3 cities, full offline & AI travel suite, cancel anytime). Covered by our plain 14-day refund policy.",
         priceId: "",
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
@@ -51,70 +47,19 @@
         plan: "annual_pro",
         label: "Wayfare — Annual Pro",
         priceDisplay: "$39.99 first year intro, then $49.99/year",
-        summary: "Best-value annual Pro subscription across international & multi-stop trips, full offline cache, AI scanners, and group expense splitting.",
-        immediateDigital: true,
+        summary: "Best-value annual Pro subscription across international & multi-stop trips, full offline cache, AI scanners, and group expense splitting. Cancel anytime; covered by our plain 14-day refund policy.",
         priceId: "",
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
-      wayspeak_trip_7d: {
-        enabled: false, // Developer-only flag: set true when WaySpeak live billing launches
-        app: "wayspeak",
-        appName: "WaySpeak",
-        plan: "trip_7d",
-        label: "WaySpeak — 7-Day Trip Pass",
-        priceDisplay: "$7.49 launch ($9.99 standard) · one-time",
-        summary: "100 Live Voice Translation Minutes + 200 AI Menu & Sign Scans valid for 7 days, plus Offline Phrasebook & Face-to-Face 180° mode.",
-        immediateDigital: true,
+      secondlook_5pack: {
+        app: "secondlook",
+        appName: "SecondLook AI",
+        plan: "credits_5pack",
+        label: "SecondLook AI — 5-Report Credit Pack",
+        priceDisplay: "$3.99 one-time (5 non-expiring reports)",
+        summary: "5 complete structured multi-angle decision briefings. Non-expiring, stackable credits with no recurring subscription. Covered by our plain 14-day refund policy.",
         priceId: "",
-        fallbackUrl: "https://wayspeak.ai.studio"
-      },
-      wayspeak_global_14d: {
-        enabled: false, // Developer-only flag: set true when WaySpeak live billing launches
-        app: "wayspeak",
-        appName: "WaySpeak",
-        plan: "global_14d",
-        label: "WaySpeak — 14-Day Global Pass",
-        priceDisplay: "$11.99 launch ($14.99 standard) · one-time",
-        summary: "220 Live Voice Translation Minutes + 350 AI Menu & Sign Scans valid for 14 days (daily velocity guardrails protect account quota).",
-        immediateDigital: true,
-        priceId: "",
-        fallbackUrl: "https://wayspeak.ai.studio"
-      },
-      wayspeak_monthly_pro: {
-        enabled: false, // Developer-only flag: set true when WaySpeak live billing launches
-        app: "wayspeak",
-        appName: "WaySpeak",
-        plan: "monthly_pro",
-        label: "WaySpeak — Monthly Pro",
-        priceDisplay: "$14.99/mo launch ($19.99/mo standard)",
-        summary: "Auto-renewing 300 Live Voice Minutes + 500 AI Menu & Sign Scans per month across 20 supported languages. Cancel anytime.",
-        immediateDigital: true,
-        priceId: "",
-        fallbackUrl: "https://wayspeak.ai.studio"
-      },
-      fx_goat_monthly: {
-        enabled: false, // Developer-only flag: set true when FX Analyzer exits beta
-        app: "fx_analyzer",
-        appName: "FX & Metals Chart Analyzer",
-        plan: "goat",
-        label: "FX & Metals Analyzer — Velocity Pro (GOAT Mode)",
-        priceDisplay: "$19.00/month (Post-Beta)",
-        summary: "Educational & analytical chart confluence overlays, TradingView webhook receiver, and isolated alerts. No financial advice or broker execution.",
-        immediateDigital: true,
-        priceId: "",
-        fallbackUrl: "mailto:support@notanotherai.studio?subject=%5BFX%20Analyzer%5D%20Beta%20%26%20Launch%20Waitlist"
-      },
-      fx_bundle_monthly: {
-        enabled: false, // Developer-only flag: set true when FX Analyzer exits beta
-        app: "fx_analyzer",
-        appName: "FX & Metals Chart Analyzer",
-        plan: "bundle",
-        label: "FX & Metals Analyzer — All-Access Bundle",
-        priceDisplay: "$29.00/month (Post-Beta)",
-        summary: "Unlocks Classic, Velocity Pro, Trade Desk (simulated paper blotter & replay), OrderFlow Lens, and TrendScreener modes.",
-        immediateDigital: true,
-        priceId: "",
-        fallbackUrl: "mailto:support@notanotherai.studio?subject=%5BFX%20Analyzer%5D%20All-Access%20Waitlist"
+        fallbackUrl: "https://play.google.com/store/apps/details?id=com.secondlook.ai.staging"
       }
     }
   };
@@ -181,7 +126,7 @@
       }
       .nai-cw-backdrop.open { display: flex; }
       .nai-cw-modal {
-        width: 100%; max-width: 540px;
+        width: 100%; max-width: 520px;
         background: #F7F6F2; color: #111315;
         border: 1px solid rgba(17, 19, 21, 0.18);
         border-radius: 12px;
@@ -276,7 +221,7 @@
       <div class="nai-cw-modal">
         <div class="nai-cw-top">
           <div>
-            <div class="nai-cw-kicker">SECURE WEB CHECKOUT · PADDLE MERCHANT OF RECORD</div>
+            <div class="nai-cw-kicker">SELF-SERVE WEB CHECKOUT · PADDLE MERCHANT OF RECORD</div>
             <h3 class="nai-cw-title" id="naiCwTitle">Plan Checkout</h3>
             <div class="nai-cw-price" id="naiCwPrice"></div>
           </div>
@@ -284,24 +229,20 @@
         </div>
         <div class="nai-cw-summary" id="naiCwSummary"></div>
         <div class="nai-cw-field">
-          <label for="naiCwEmail">Account Email (used to link your entitlement receipt)</label>
+          <label for="naiCwEmail">App Account Email (to link your purchase automatically)</label>
           <input type="email" id="naiCwEmail" placeholder="you@example.com" autocomplete="email" />
         </div>
         <label class="nai-cw-check" for="naiCwTosBox">
           <input type="checkbox" id="naiCwTosBox" />
-          <span>I have read and agree to the <a href="${cfg.urls.tos}" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="${cfg.urls.privacy}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
-        </label>
-        <label class="nai-cw-check" id="naiCwImmWrap" for="naiCwImmBox">
-          <input type="checkbox" id="naiCwImmBox" />
-          <span>I agree to the <a href="${cfg.urls.refunds}" target="_blank" rel="noopener noreferrer">Refund Policy</a> and request immediate digital access (acknowledging the 14-day withdrawal right ends once credits or features are used).</span>
+          <span>I have read and agree to the <a href="${cfg.urls.tos}" target="_blank" rel="noopener noreferrer">Terms of Service</a>, <a href="${cfg.urls.privacy}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>, and <a href="${cfg.urls.refunds}" target="_blank" rel="noopener noreferrer">Plain 14-Day Refund Policy</a>.</span>
         </label>
         <div class="nai-cw-legal-note">
-          Web orders are processed by <strong>Paddle.com</strong> as Merchant of Record. Full statutory &amp; trademark disclosures are detailed in our linked Terms.
+          Web orders are processed by <strong>Paddle.com</strong> as Merchant of Record and include a full <strong>14-day refund window</strong> from purchase.
         </div>
         <div class="nai-cw-status" id="naiCwStatus"></div>
         <div class="nai-cw-actions">
           <button type="button" class="nai-cw-btn nai-cw-btn-cancel" id="naiCwCancelBtn">Cancel</button>
-          <button type="button" class="nai-cw-btn nai-cw-btn-primary" id="naiCwProceedBtn" disabled title="Check the required agreement boxes above to proceed">Continue to Paddle Checkout →</button>
+          <button type="button" class="nai-cw-btn nai-cw-btn-primary" id="naiCwProceedBtn" disabled title="Check the agreement box above to proceed">Continue to Paddle Checkout →</button>
         </div>
       </div>
     `;
@@ -309,19 +250,13 @@
     document.body.appendChild(backdrop);
 
     const tosBox = backdrop.querySelector("#naiCwTosBox");
-    const immBox = backdrop.querySelector("#naiCwImmBox");
     const proceedBtn = backdrop.querySelector("#naiCwProceedBtn");
 
     function syncButtonState() {
-      const cfgNow = getConfig();
-      const item = cfgNow.prices[activeSkuKey];
-      const needImm = !item || item.immediateDigital !== false;
-      const ok = tosBox.checked && (!needImm || immBox.checked);
-      proceedBtn.disabled = !ok;
+      proceedBtn.disabled = !tosBox.checked;
     }
 
     tosBox.addEventListener("change", syncButtonState);
-    immBox.addEventListener("change", syncButtonState);
     backdrop.querySelector("#naiCwCloseBtn").addEventListener("click", closeCheckoutGate);
     backdrop.querySelector("#naiCwCancelBtn").addEventListener("click", closeCheckoutGate);
     backdrop.addEventListener("click", (e) => {
@@ -344,9 +279,7 @@
         plan: item.plan,
         policyVersion: cfgNow.policyVersion,
         tosPrivacyRefundAccepted: "true",
-        tosAcceptedAt: acceptedAt,
-        immediateDeliveryConsent: item.immediateDigital !== false ? "true" : "false",
-        immediateDeliveryConsentAt: item.immediateDigital !== false ? acceptedAt : ""
+        tosAcceptedAt: acceptedAt
       };
 
       try {
@@ -379,15 +312,14 @@
         }
       }
 
-      // Graceful pre-live / domain-verification fallback when live priceId is not yet attached
       statusEl.innerHTML =
         `<strong>Agreement Logged (${cfgNow.policyVersion} · ${acceptedAt.slice(0, 19).replace("T", " ")} UTC):</strong> ` +
-        `Direct Paddle web checkout for <strong>${item.label}</strong> is completing live catalog activation. ` +
-        `You can start immediately in the app or email billing support:<br>` +
+        `Paddle web checkout for <strong>${item.label}</strong> is finalizing live catalog activation. ` +
+        `Start free in the app right away or contact product help:<br>` +
         `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">` +
         `<a href="${item.fallbackUrl}" target="_blank" rel="noopener noreferrer" style="color:#D94E28;font-weight:700;text-decoration:underline;">Open ${item.appName} →</a>` +
         `<span>·</span>` +
-        `<a href="mailto:support@notanotherai.studio?subject=${encodeURIComponent("[" + item.appName + "] Web Plan Upgrade: " + item.label)}" style="color:#111315;font-weight:600;text-decoration:underline;">support@notanotherai.studio</a>` +
+        `<a href="mailto:support@notanotherai.studio?subject=${encodeURIComponent("[" + item.appName + "] Web Plan Help: " + item.label)}" style="color:#111315;font-weight:600;text-decoration:underline;">support@notanotherai.studio</a>` +
         `</div>`;
       statusEl.classList.add("visible");
     });
@@ -413,13 +345,8 @@
     const emailInput = backdrop.querySelector("#naiCwEmail");
     emailInput.value = activeUserCtx.email || "";
 
-    // Standing Standard: checkboxes MUST always reset to unchecked by default
     const tosBox = backdrop.querySelector("#naiCwTosBox");
-    const immBox = backdrop.querySelector("#naiCwImmBox");
-    const immWrap = backdrop.querySelector("#naiCwImmWrap");
     tosBox.checked = false;
-    immBox.checked = false;
-    immWrap.style.display = item.immediateDigital !== false ? "flex" : "none";
 
     const statusEl = backdrop.querySelector("#naiCwStatus");
     statusEl.classList.remove("visible");

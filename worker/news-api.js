@@ -3,7 +3,7 @@
  * $0 cost, zero API keys, caches parsed headlines for 2 hours per feed.
  *
  * Route:
- *   GET /api/news?topic=all|travel|ai|fx|finance
+ *   GET /api/news?topic=all|travel|ai
  *
  * Legal Note: Returns headline, publisher name, date, and original URL only.
  * Never republishes full third-party articles or logos.
@@ -12,9 +12,7 @@
 const FEEDS = [
   { topic: "travel", source: "Skift", url: "https://skift.com/feed/" },
   { topic: "ai", source: "Ars Technica AI", url: "https://arstechnica.com/ai/feed/" },
-  { topic: "ai", source: "Hacker News", url: "https://hnrss.org/frontpage?count=10" },
-  { topic: "fx", source: "FXStreet", url: "https://www.fxstreet.com/rss/news" },
-  { topic: "finance", source: "CFPB News", url: "https://www.consumerfinance.gov/about-us/newsroom/feed/" }
+  { topic: "ai", source: "Hacker News", url: "https://hnrss.org/frontpage?count=10" }
 ];
 
 const CACHE_TTL_SECONDS = 7200; // 2 hours

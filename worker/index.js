@@ -20,6 +20,19 @@ export default {
       return Response.redirect(new URL("/", url.origin).toString() + url.hash, 302);
     }
 
+    if (url.pathname === "/b2b" || url.pathname === "/b2b.html" || url.pathname.startsWith("/assets/b2b/")) {
+      return new Response(
+        "410 Gone — This page has been permanently removed. Not Another AI (notanotherai.studio) offers self-serve consumer software apps only (Wayfare and SecondLook AI).",
+        {
+          status: 410,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "X-Robots-Tag": "noindex, nofollow"
+          }
+        }
+      );
+    }
+
     if (url.pathname === "/api/webhooks/paddle") {
       return handlePaddleWebhookRequest(request, env);
     }
