@@ -11,7 +11,7 @@
     "date": "December 26, 2026",
     "readTime": "4 min read",
     "featured": true,
-    "url": "blog/7-days-tokyo-kawaguchiko-kyoto.html",
+    "url": "/blog/7-days-tokyo-kawaguchiko-kyoto",
     "accentTag": "Route Guide · Sample"
   },
   {
@@ -26,7 +26,7 @@
     "date": "December 26, 2026",
     "readTime": "4 min read",
     "featured": false,
-    "url": "blog/why-we-built-offline-sos-driver-and-phrase-cards.html",
+    "url": "/blog/why-we-built-offline-sos-driver-and-phrase-cards",
     "accentTag": "Product Story"
   },
   {
@@ -41,7 +41,7 @@
     "date": "December 25, 2026",
     "readTime": "4 min read",
     "featured": false,
-    "url": "blog/why-most-travel-apps-feel-like-homework.html",
+    "url": "/blog/why-most-travel-apps-feel-like-homework",
     "accentTag": "Product Thinking"
   }
 ]

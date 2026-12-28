@@ -16,11 +16,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/notanother_ai_website.html") {
-      return Response.redirect(new URL("/", url.origin).toString() + url.hash, 302);
-    }
-
-    if (url.pathname === "/b2b" || url.pathname === "/b2b.html" || url.pathname.startsWith("/assets/b2b/")) {
+    if (url.pathname === "/b2b" || url.pathname === "/b2b.html" || url.pathname === "/b2b/" || url.pathname.startsWith("/assets/b2b/")) {
       return new Response(
         "410 Gone — This page has been permanently removed. Not Another AI (notanotherai.studio) offers self-serve consumer software apps only (Wayfare and SecondLook AI).",
         {
@@ -31,6 +27,26 @@ export default {
           }
         }
       );
+    }
+
+    // Permanent 301 canonicalization: strip .html extensions and trailing slashes so Google Search Console
+    // never sees 307 temporary loops or duplicate /page vs /page.html URLs.
+    if (
+      url.pathname === "/notanother_ai_website.html" ||
+      url.pathname === "/index.html" ||
+      url.pathname === "/index"
+    ) {
+      return Response.redirect(`${url.origin}/${url.search}`, 301);
+    }
+
+    if (url.pathname.endsWith(".html")) {
+      const cleanPath = url.pathname.slice(0, -5) || "/";
+      return Response.redirect(`${url.origin}${cleanPath}${url.search}`, 301);
+    }
+
+    if (url.pathname.length > 1 && url.pathname.endsWith("/") && !url.pathname.startsWith("/api/")) {
+      const cleanPath = url.pathname.replace(/\/+$/, "");
+      return Response.redirect(`${url.origin}${cleanPath}${url.search}`, 301);
     }
 
     if (url.pathname === "/api/webhooks/paddle") {
