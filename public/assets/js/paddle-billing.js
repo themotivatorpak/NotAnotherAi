@@ -221,7 +221,7 @@
       <div class="nai-cw-modal">
         <div class="nai-cw-top">
           <div>
-            <div class="nai-cw-kicker">SELF-SERVE WEB CHECKOUT · PADDLE MERCHANT OF RECORD</div>
+            <div class="nai-cw-kicker">SELF-SERVE WEB CHECKOUT · MERCHANT OF RECORD</div>
             <h3 class="nai-cw-title" id="naiCwTitle">Plan Checkout</h3>
             <div class="nai-cw-price" id="naiCwPrice"></div>
           </div>
@@ -237,12 +237,12 @@
           <span>I have read and agree to the <a href="${cfg.urls.tos}" target="_blank" rel="noopener noreferrer">Terms of Service</a>, <a href="${cfg.urls.privacy}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>, and <a href="${cfg.urls.refunds}" target="_blank" rel="noopener noreferrer">Plain 14-Day Refund Policy</a>.</span>
         </label>
         <div class="nai-cw-legal-note">
-          Web orders are processed by <strong>Paddle.com</strong> as Merchant of Record and include a full <strong>14-day refund window</strong> from purchase.
+          Web orders are processed by our authorized <strong>Merchant of Record</strong> and include a full <strong>14-day refund window</strong> from purchase.
         </div>
         <div class="nai-cw-status" id="naiCwStatus"></div>
         <div class="nai-cw-actions">
           <button type="button" class="nai-cw-btn nai-cw-btn-cancel" id="naiCwCancelBtn">Cancel</button>
-          <button type="button" class="nai-cw-btn nai-cw-btn-primary" id="naiCwProceedBtn" disabled title="Check the agreement box above to proceed">Continue to Paddle Checkout →</button>
+          <button type="button" class="nai-cw-btn nai-cw-btn-primary" id="naiCwProceedBtn" disabled title="Check the agreement box above to proceed">Continue to Secure Checkout →</button>
         </div>
       </div>
     `;
@@ -293,9 +293,9 @@
       const statusEl = backdrop.querySelector("#naiCwStatus");
       if (cfgNow.clientToken && item.priceId) {
         proceedBtn.disabled = true;
-        proceedBtn.textContent = "Opening Paddle Checkout…";
+        proceedBtn.textContent = "Opening Secure Checkout…";
         const ready = await ensurePaddleLoaded();
-        proceedBtn.textContent = "Continue to Paddle Checkout →";
+        proceedBtn.textContent = "Continue to Secure Checkout →";
         proceedBtn.disabled = false;
 
         if (ready && global.Paddle) {
@@ -314,7 +314,7 @@
 
       statusEl.innerHTML =
         `<strong>Agreement Logged (${cfgNow.policyVersion} · ${acceptedAt.slice(0, 19).replace("T", " ")} UTC):</strong> ` +
-        `Paddle web checkout for <strong>${item.label}</strong> is finalizing live catalog activation. ` +
+        `Web checkout for <strong>${item.label}</strong> is finalizing live catalog activation. ` +
         `Start free in the app right away or contact product help:<br>` +
         `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">` +
         `<a href="${item.fallbackUrl}" target="_blank" rel="noopener noreferrer" style="color:#D94E28;font-weight:700;text-decoration:underline;">Open ${item.appName} →</a>` +
@@ -354,7 +354,7 @@
 
     const proceedBtn = backdrop.querySelector("#naiCwProceedBtn");
     proceedBtn.disabled = true;
-    proceedBtn.textContent = "Continue to Paddle Checkout →";
+    proceedBtn.textContent = "Continue to Secure Checkout →";
 
     backdrop.classList.add("open");
   }

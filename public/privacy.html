@@ -215,7 +215,7 @@
         <li><strong>Account &amp; Contact Information:</strong> Display name, email address, authentication identifier (such as Google Sign-In), and messages you send to our help inboxes.</li>
         <li><strong>User-Provided App Content:</strong> Prompts, trip destinations, travel dates, itineraries, notes, checklists, budgets, expenses, decision scenarios, or optional uploaded booking receipts/photos you submit inside an app to use its features.</li>
         <li><strong>Technical &amp; Usage Diagnostics:</strong> Device/browser type, OS version, locale, crash logs, and basic reliability diagnostics.</li>
-        <li><strong>Subscription, Purchase &amp; Consent Metadata:</strong> Non-sensitive entitlement and consent metadata (plan tier, pass validity, report credit balance, transaction ID, accepted policy version, and clickwrap acceptance timestamp). <strong>We do not collect, see, or store full credit/debit card numbers, CVVs, or banking credentials</strong>; payments are processed directly by <strong>Paddle.com</strong> (Merchant of Record for web checkouts) or <strong>Google Play Billing</strong> (for Android in-app purchases).</li>
+        <li><strong>Subscription, Purchase &amp; Consent Metadata:</strong> Non-sensitive entitlement and consent metadata (plan tier, pass validity, report credit balance, transaction ID, accepted policy version, and clickwrap acceptance timestamp). <strong>We do not collect, see, or store full credit/debit card numbers, CVVs, or banking credentials</strong>; payments are processed directly by our authorized web <strong>Merchant of Record</strong> (such as <strong>Paddle.com</strong> or <strong>Creem.io</strong>, as identified at checkout) or <strong>Google Play Billing</strong> (for Android in-app purchases).</li>
         <li><strong>Website Helper Guide:</strong> Queries typed into the helper widget on <code>notanotherai.studio</code> run locally in your browser to surface quick links—we do not log or sell helper inputs on a server.</li>
       </ul>
     </section>
@@ -280,7 +280,7 @@
         <li><strong>Hosting, CDN &amp; Database:</strong> Cloudflare (Workers, static assets, DNS, and Cloudflare D1 database for moderated journal comments and webhook idempotency).</li>
         <li><strong>App Backend, Auth &amp; Database:</strong> Google Firebase / Google Cloud.</li>
         <li><strong>AI Inference Providers:</strong> Google Gemini / Google Cloud AI APIs solely to fulfill user-requested app outputs.</li>
-        <li><strong>Billing &amp; Merchant of Record:</strong> <strong>Paddle.com</strong> (Merchant of Record for web checkouts) and <strong>Google Play Billing</strong> (for Android in-app purchases), which process payment details and tax compliance directly.</li>
+        <li><strong>Billing &amp; Merchant of Record:</strong> Our authorized web <strong>Merchant of Record</strong> (such as <strong>Paddle.com</strong> or <strong>Creem.io</strong>, as displayed at checkout) and <strong>Google Play Billing</strong> (for Android in-app purchases), which process payment details and tax compliance directly.</li>
         <li><strong>Legal Compliance:</strong> Where required by applicable law or valid legal process.</li>
       </ul>
     </section>
@@ -288,7 +288,7 @@
     <section id="cookies">
       <h2>7. Cookies &amp; Local Storage</h2>
       <p>
-        Our website and web apps use essential browser storage (<code>localStorage</code> and authentication/security cookies) to keep you signed in, remember UI preferences, log your clickwrap consent receipt, and load Paddle Checkout securely when you initiate a purchase. You can clear browser storage at any time in your browser settings.
+        Our website and web apps use essential browser storage (<code>localStorage</code> and authentication/security cookies) to keep you signed in, remember UI preferences, log your clickwrap consent receipt, and load Merchant of Record checkout overlays securely when you initiate a purchase. You can clear browser storage at any time in your browser settings.
       </p>
     </section>
 
@@ -299,7 +299,7 @@
       </p>
       <h3>How to Delete Your Account &amp; Data</h3>
       <ul>
-        <li><strong>Self-Serve In-App Deletion:</strong> Open <em>Settings → Delete Account &amp; Data</em> inside Wayfare or SecondLook AI, confirm re-authentication, and execute permanent deletion of your Auth account, database rows, and uploaded Storage files (remember to cancel any active Google Play or Paddle subscription so future renewals stop).</li>
+        <li><strong>Self-Serve In-App Deletion:</strong> Open <em>Settings → Delete Account &amp; Data</em> inside Wayfare or SecondLook AI, confirm re-authentication, and execute permanent deletion of your Auth account, database rows, and uploaded Storage files (remember to cancel any active Google Play or web Merchant of Record subscription so future renewals stop).</li>
         <li><strong>Out-of-App Email Fallback:</strong> If you have already uninstalled an app, email <a href="mailto:support@notanotherai.studio?subject=%5BData%20Deletion%20Request%5D">support@notanotherai.studio</a> from your registered email address with subject <code>[Data Deletion Request]</code> and the app name.</li>
         <li><strong>Completion Window:</strong> Verified email deletion requests are completed within <strong>30 days</strong> (minimal non-PII compliance/billing audit logs may be retained where required by law).</li>
       </ul>
@@ -313,7 +313,7 @@
     <section id="security">
       <h2>10. Security Safeguards</h2>
       <p>
-        We protect data using HTTPS/TLS encryption in transit, authenticated Firestore/D1 access controls, timing-safe webhook signature verification, and full isolation of payment card details inside Paddle and Google Play.
+        We protect data using HTTPS/TLS encryption in transit, authenticated Firestore/D1 access controls, timing-safe webhook signature verification, and full isolation of payment card details inside our Merchant of Record providers and Google Play.
       </p>
     </section>
 

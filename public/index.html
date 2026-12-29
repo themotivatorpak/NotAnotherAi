@@ -1281,7 +1281,7 @@
         <h2>Clear Free Tiers. Fair Upgrades. Plain 14-Day Refunds.</h2>
       </div>
       <p style="max-width: 470px; color: var(--muted); font-size: 15px;">
-        Both apps offer a free tier so you can try them first. Paid web passes and subscriptions activate immediately and are processed by <strong>Paddle.com</strong> (Merchant of Record) with a plain 14-day refund policy.
+        Both apps offer a free tier so you can try them first. Paid web passes and subscriptions activate immediately through our authorized <strong>Merchant of Record</strong> with a plain 14-day refund policy.
       </p>
     </div>
 
@@ -1293,7 +1293,7 @@
             <h3>Wayfare</h3>
             <p style="font-size: 13px; color: var(--muted);">Travel Itinerary Planner &amp; Offline Trip Companion</p>
           </div>
-          <span class="pricing-channel-pill" title="Available on Web via Paddle Checkout and Android via Google Play Billing">Web &amp; Google Play</span>
+          <span class="pricing-channel-pill" title="Available on Web via Secure Merchant of Record Checkout and Android via Google Play Billing">Web &amp; Google Play</span>
         </div>
         <div class="plan-tier-list">
           <div class="plan-tier-row">
@@ -1313,7 +1313,7 @@
             </div>
             <div class="plan-tier-right">
               <span class="plan-price-tag" title="One-time non-renewing 60-day pass">$9.99</span>
-              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_trip_60d')" title="Review Terms &amp; 14-Day Refund Policy before Paddle Checkout">Buy Pass</button>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_trip_60d')" title="Review Terms &amp; 14-Day Refund Policy before Secure Checkout">Buy Pass</button>
             </div>
           </div>
           <div class="plan-tier-row">
@@ -1323,7 +1323,7 @@
             </div>
             <div class="plan-tier-right">
               <span class="plan-price-tag" title="$3.99 first month introductory price, renews at $4.99/month until canceled">$4.99/mo</span>
-              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_monthly_pro')" title="Review Terms &amp; 14-Day Refund Policy before Paddle Checkout">Subscribe</button>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_monthly_pro')" title="Review Terms &amp; 14-Day Refund Policy before Secure Checkout">Subscribe</button>
             </div>
           </div>
           <div class="plan-tier-row">
@@ -1333,7 +1333,7 @@
             </div>
             <div class="plan-tier-right">
               <span class="plan-price-tag" title="$39.99 first year introductory price, renews at $49.99/year until canceled">$49.99/yr</span>
-              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_annual_pro')" title="Review Terms &amp; 14-Day Refund Policy before Paddle Checkout">Subscribe</button>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('wayfare_annual_pro')" title="Review Terms &amp; 14-Day Refund Policy before Secure Checkout">Subscribe</button>
             </div>
           </div>
         </div>
@@ -1346,7 +1346,7 @@
             <h3>SecondLook AI</h3>
             <p style="font-size: 13px; color: var(--muted);">Structured Multi-Angle Decision Support App</p>
           </div>
-          <span class="pricing-channel-pill" title="Available via Web Checkout (Paddle) and Android (Google Play)">Web &amp; Google Play</span>
+          <span class="pricing-channel-pill" title="Available via Secure Web Checkout and Android (Google Play)">Web &amp; Google Play</span>
         </div>
         <div class="plan-tier-list">
           <div class="plan-tier-row">
@@ -1366,7 +1366,7 @@
             </div>
             <div class="plan-tier-right">
               <span class="plan-price-tag" title="One-time 5-report credit pack">$3.99</span>
-              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('secondlook_5pack')" title="Review Terms &amp; 14-Day Refund Policy before Paddle Checkout">Buy Pack</button>
+              <button type="button" class="plan-buy-btn" onclick="NAIBilling.openCheckoutGate('secondlook_5pack')" title="Review Terms &amp; 14-Day Refund Policy before Secure Checkout">Buy Pack</button>
             </div>
           </div>
         </div>
@@ -1374,7 +1374,7 @@
     </div>
 
     <div class="pricing-mor-bar">
-      <strong>Billing, Taxes &amp; Plain 14-Day Refund Policy:</strong> Web orders are conducted by our online reseller and Merchant of Record, <strong>Paddle.com</strong>, which handles global VAT/sales-tax calculation, invoicing, and web billing inquiries under the <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">Paddle Checkout Buyer Terms</a>. Native Android in-app purchases are processed by <strong>Google Play Billing</strong>. All web purchases processed through Paddle carry a <strong>plain 14-day full refund window</strong> from the transaction date—with no usage waiver for used credits or passes. Review our full <a href="/refunds">Refund Policy</a>, <a href="/tos">Terms of Service</a>, and <a href="/privacy">Privacy Policy</a>.
+      <strong>Billing, Taxes &amp; Plain 14-Day Refund Policy:</strong> Web orders are conducted by our authorized online reseller and <strong>Merchant of Record</strong> (as displayed on the checkout screen and receipt), which handles global VAT/sales-tax calculation, invoicing, and web billing inquiries. Native Android in-app purchases are processed by <strong>Google Play Billing</strong>. All web purchases carry a <strong>plain 14-day full refund window</strong> from the transaction date—with no usage waiver for used credits or passes. Review our full <a href="/refunds">Refund Policy</a>, <a href="/tos">Terms of Service</a>, and <a href="/privacy">Privacy Policy</a>.
     </div>
   </div>
 </section>
@@ -1856,7 +1856,7 @@
     }
     if (q.includes('price') || q.includes('pricing') || q.includes('plan') || q.includes('refund') || q.includes('paddle') || q.includes('billing') || q.includes('cost')) {
       return {
-        text: 'Both apps include a free tier first. Web checkouts are processed by Paddle.com (our Merchant of Record) with a plain 14-day full refund policy—no waiver for used passes or credits.',
+        text: 'Both apps include a free tier first. Web checkouts are processed by our authorized Merchant of Record with a plain 14-day full refund policy—no waiver for used passes or credits.',
         actions: [
           { label: 'Products & Pricing', href: '/products' },
           { label: '14-Day Refund Policy', href: '/refunds' },
