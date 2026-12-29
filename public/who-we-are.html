@@ -392,8 +392,127 @@
       color: var(--muted);
     }
 
+    .btn-intro-pill {
+      border-radius: 999px;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+      padding: 11px 20px 11px 14px;
+    }
+    .btn-intro-pill:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFFFF;
+    }
+    .btn-intro-pill .play-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--vermilion);
+      color: #FFFFFF;
+      font-size: 9px;
+      padding-left: 2px;
+    }
+    .btn-intro-pill:hover .play-dot {
+      background: #FFFFFF;
+      color: var(--vermilion);
+    }
+
+    /* Studio Intro Video Band */
+    .intro-video-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .yt-lite-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--ink);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 20px 48px rgba(17, 19, 21, 0.16);
+      cursor: pointer;
+    }
+    .yt-lite-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+    .yt-lite-shell:hover img {
+      transform: scale(1.02);
+    }
+    .yt-lite-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 19, 21, 0.18) 0%, rgba(17, 19, 21, 0.62) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+    }
+    .yt-play-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: var(--vermilion);
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      padding-left: 4px;
+      box-shadow: 0 12px 32px rgba(217, 78, 40, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .yt-lite-shell:hover .yt-play-btn {
+      transform: scale(1.07);
+      background: #E25B36;
+    }
+    .yt-lite-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: rgba(17, 19, 21, 0.78);
+      border: 1px solid rgba(247, 246, 242, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .yt-lite-shell iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-caption {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .video-caption a {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
     @media (max-width: 920px) {
-      .hero-grid, .team-grid, .blend-grid, .governance-box {
+      .hero-grid, .intro-video-grid, .team-grid, .blend-grid, .governance-box {
         grid-template-columns: 1fr;
       }
       nav.main-links { display: none; }
@@ -428,6 +547,9 @@
         Not Another AI makes self-serve consumer software apps—<strong>Wayfare</strong> (a travel itinerary planner) and <strong>SecondLook AI</strong> (a structured decision tool)—led by human judgment and assisted internally by specialized AI personas.
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="#studio-intro" class="btn btn-intro-pill" title="Watch the 60-second Not Another AI studio introduction">
+          <span class="play-dot" aria-hidden="true">&#9654;</span> Watch 60s Studio Intro
+        </a>
         <a href="#team" class="btn btn-primary">Meet the Team</a>
         <a href="/products" class="btn btn-outline">Explore Products &amp; Pricing</a>
       </div>
@@ -439,6 +561,36 @@
       </blockquote>
       <div class="meta">Human Governance · AI Execution · notanotherai.studio</div>
     </aside>
+  </div>
+</section>
+
+<section id="studio-intro" class="band">
+  <div class="container intro-video-grid">
+    <div>
+      <span class="kicker">60-SECOND STUDIO INTRO</span>
+      <h2 style="font-size: 32px; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 14px;">
+        Why we build software for leverage—not hype.
+      </h2>
+      <p style="color: var(--muted); font-size: 15.5px; margin-bottom: 16px;">
+        Watch our 60-second studio introduction covering our founding principle, how <strong>Wayfare</strong> and <strong>SecondLook AI</strong> put people in control, and where Not Another AI is heading next.
+      </p>
+      <p style="font-size: 13px; color: var(--muted); padding: 10px 14px; background: var(--paper-alt); border-left: 3px solid var(--vermilion); border-radius: 6px;">
+        <strong>Presenter Note:</strong> Introduced by <em>Zaki Shahryar · CEO / Not Another AI (AI-Persona)</em>, an illustrative AI studio persona operating under human governance.
+      </p>
+    </div>
+    <div>
+      <div class="yt-lite-shell" id="whoWeAreIntroPlayer" role="button" tabindex="0" aria-label="Play Not Another AI 60-second studio introduction video on YouTube">
+        <img src="https://i.ytimg.com/vi/QtH1sd1ELY0/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/QtH1sd1ELY0/hqdefault.jpg';" alt="Not Another AI — 60-Second Studio Introduction video thumbnail" loading="lazy" />
+        <div class="yt-lite-scrim">
+          <span class="yt-play-btn" aria-hidden="true">&#9654;</span>
+          <span class="yt-lite-pill">Play 60s Studio Intro · 1080p</span>
+        </div>
+      </div>
+      <div class="video-caption">
+        <span>Don’t build AI for the sake of AI. Build things that matter and drive growth.</span>
+        <a href="https://youtu.be/QtH1sd1ELY0" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -640,5 +792,25 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    const player = document.getElementById('whoWeAreIntroPlayer');
+    if (!player) return;
+    function activateVideo() {
+      if (player.dataset.loaded) return;
+      player.dataset.loaded = '1';
+      player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/QtH1sd1ELY0?autoplay=1&rel=0" title="Not Another AI — 60-Second Studio Introduction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      player.removeAttribute('role');
+      player.removeAttribute('tabindex');
+    }
+    player.addEventListener('click', activateVideo);
+    player.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateVideo();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

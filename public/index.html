@@ -1041,6 +1041,125 @@
       font-weight: 600;
       text-decoration: underline;
     }
+    .btn-intro-pill {
+      border-radius: 999px;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+      padding: 11px 20px 11px 14px;
+    }
+    .btn-intro-pill:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFFFF;
+    }
+    .btn-intro-pill .play-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--vermilion);
+      color: #FFFFFF;
+      font-size: 9px;
+      padding-left: 2px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .btn-intro-pill:hover .play-dot {
+      background: #FFFFFF;
+      color: var(--vermilion);
+    }
+    .intro-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(11, 14, 19, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .intro-modal-backdrop.open {
+      display: flex;
+    }
+    .intro-modal-dialog {
+      width: 100%;
+      max-width: 960px;
+      background: #111315;
+      border: 1px solid rgba(247, 246, 242, 0.16);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      color: var(--paper);
+    }
+    .intro-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(247, 246, 242, 0.12);
+      gap: 12px;
+    }
+    .intro-modal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247, 246, 242, 0.85);
+    }
+    .intro-modal-title strong {
+      color: var(--vermilion);
+    }
+    .intro-modal-close {
+      background: rgba(247, 246, 242, 0.08);
+      border: 1px solid rgba(247, 246, 242, 0.2);
+      color: var(--paper);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .intro-modal-close:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFFFF;
+    }
+    .intro-modal-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0B0E13;
+    }
+    .intro-modal-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .intro-modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      font-size: 12.5px;
+      color: rgba(247, 246, 242, 0.72);
+      border-top: 1px solid rgba(247, 246, 242, 0.1);
+    }
+    .intro-modal-foot a {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: underline;
+    }
     @media (max-width: 640px) {
       .courier-tooltip { display: none; }
       .courier-fab { width: 64px; height: 64px; }
@@ -1102,6 +1221,9 @@
       </p>
       <div class="hero-actions">
         <a href="/products" class="btn btn-vermilion">Explore Products &amp; Pricing →</a>
+        <button type="button" class="btn btn-intro-pill" id="openStudioIntroBtn" title="Watch the 60-second Not Another AI studio introduction">
+          <span class="play-dot" aria-hidden="true">&#9654;</span> Watch 60s Studio Intro
+        </button>
         <a href="#portfolio" class="btn btn-outline">Quick App Preview</a>
         <a href="#help" class="btn btn-outline">Help</a>
       </div>
@@ -1832,6 +1954,58 @@
       closeCourier();
     }
   });
+</script>
+<div class="intro-modal-backdrop" id="studioIntroModal" role="dialog" aria-modal="true" aria-labelledby="studioIntroModalTitle" aria-hidden="true">
+  <div class="intro-modal-dialog">
+    <div class="intro-modal-head">
+      <div class="intro-modal-title" id="studioIntroModalTitle"><strong>NOT ANOTHER AI</strong> · 60-SECOND STUDIO INTRO</div>
+      <button type="button" class="intro-modal-close" id="closeStudioIntroBtn" aria-label="Close studio intro video">&times;</button>
+    </div>
+    <div class="intro-modal-stage">
+      <iframe id="studioIntroFrame" title="Not Another AI — 60-Second Studio Introduction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="intro-modal-foot">
+      <span>Presented by Zaki Shahryar (CEO · AI-Persona) · Don’t build AI for the sake of AI.</span>
+      <a href="https://youtu.be/QtH1sd1ELY0" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const openBtn = document.getElementById('openStudioIntroBtn');
+    const modal = document.getElementById('studioIntroModal');
+    const closeBtn = document.getElementById('closeStudioIntroBtn');
+    const frame = document.getElementById('studioIntroFrame');
+    if (!openBtn || !modal || !closeBtn || !frame) return;
+
+    const EMBED_URL = 'https://www.youtube-nocookie.com/embed/QtH1sd1ELY0?autoplay=1&rel=0';
+
+    function openIntroModal() {
+      frame.src = EMBED_URL;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeIntroModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      frame.src = '';
+      document.body.style.overflow = '';
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openIntroModal);
+    closeBtn.addEventListener('click', closeIntroModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeIntroModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeIntroModal();
+    });
+  })();
 </script>
 <script src="/assets/js/paddle-billing.js"></script>
 </body>
