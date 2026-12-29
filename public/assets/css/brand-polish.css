@@ -17,9 +17,9 @@
   content: '';
   position: absolute;
   left: 50%;
-  top: -0.02em;
-  width: 0.29em;
-  height: 0.29em;
+  top: 0.035em;
+  width: 0.18em;
+  height: 0.18em;
   border-radius: 50%;
   background: #D94E28;
   transform: translateX(-50%);
