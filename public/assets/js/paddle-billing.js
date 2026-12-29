@@ -1,5 +1,5 @@
 /**
- * Not Another AI — Shared Paddle Billing & Pre-Checkout Clickwrap Gate
+ * Not Another Ai — Shared Paddle Billing & Pre-Checkout Clickwrap Gate
  *
  * Self-serve consumer software products only: Wayfare & SecondLook AI.
  * Enforces:

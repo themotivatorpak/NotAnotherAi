@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Not Another Ai — Shared Brand Wordmark & Sleek Button Polish
+   Exact logo dot color: #D94E28 (Human Vermilion) from nai-logo-master.svg
+   ========================================================================== */
+
+.nai-dot-i {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  font-style: inherit;
+  font-weight: inherit;
+  vertical-align: baseline;
+}
+
+.nai-dot-i::after {
+  content: 'i';
+  position: absolute;
+  inset: 0;
+  color: #D94E28;
+  -webkit-clip-path: inset(0 0 65% 0);
+  clip-path: inset(0 0 65% 0);
+  pointer-events: none;
+}
+
+/* Keep the i-dot crisp when sitting inside a solid vermilion button */
+.btn-vermilion .nai-dot-i::after,
+.btn-primary:hover .nai-dot-i::after,
+.plan-buy-btn:hover .nai-dot-i::after,
+.tier-btn:hover .nai-dot-i::after {
+  color: #FFFFFF;
+}
+
+/* Subtle kerning polish on the header & hero brand lockups */
+.brand-name,
+.hero-card .wordmark,
+.footer-brand {
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   Sleek Unified Button System
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(17, 19, 21, 0.16);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              color 0.18s ease,
+              box-shadow 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible,
+.plan-buy-btn:focus-visible,
+.tier-btn:focus-visible,
+.play-btn:focus-visible,
+.tab-btn:focus-visible {
+  outline: 2px solid #D94E28;
+  outline-offset: 2px;
+}
+
+/* Primary Ink Button */
+.btn-primary {
+  background: #111315;
+  border-color: #111315;
+  color: #F7F6F2;
+  box-shadow: 0 2px 8px rgba(17, 19, 21, 0.14);
+}
+.btn-primary:hover {
+  background: #D94E28;
+  border-color: #D94E28;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(217, 78, 40, 0.28);
+}
+
+/* Signature Vermilion Button */
+.btn-vermilion {
+  background: #D94E28;
+  border-color: #D94E28;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(217, 78, 40, 0.24);
+}
+.btn-vermilion:hover {
+  background: #B93F1E;
+  border-color: #B93F1E;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(217, 78, 40, 0.34);
+}
+
+/* Video Intro Pill */
+.btn-intro-pill {
+  height: 40px;
+  padding: 0 18px 0 10px;
+  border-radius: 999px;
+  background: #111315;
+  border-color: #111315;
+  color: #F7F6F2;
+  box-shadow: 0 2px 8px rgba(17, 19, 21, 0.16);
+}
+.btn-intro-pill:hover {
+  background: #1E2126;
+  border-color: #1E2126;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(17, 19, 21, 0.24);
+}
+.btn-intro-pill .play-dot {
+  width: 24px;
+  height: 24px;
+  background: #D94E28;
+  color: #FFFFFF;
+  font-size: 9px;
+  box-shadow: 0 2px 6px rgba(217, 78, 40, 0.35);
+}
+.btn-intro-pill:hover .play-dot {
+  background: #E85D37;
+  color: #FFFFFF;
+}
+
+/* Refined Secondary Outline Button */
+.btn-outline {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(17, 19, 21, 0.16);
+  color: #111315;
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.04);
+}
+.btn-outline:hover {
+  background: #111315;
+  border-color: #111315;
+  color: #F7F6F2;
+  box-shadow: 0 4px 12px rgba(17, 19, 21, 0.14);
+}
+
+/* Subtle Ghost / Utility Button (Help, secondary links) */
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: #4A4E54;
+  padding: 0 12px;
+  box-shadow: none;
+}
+.btn-ghost:hover {
+  background: rgba(17, 19, 21, 0.06);
+  border-color: rgba(17, 19, 21, 0.08);
+  color: #111315;
+  transform: translateY(0);
+}
+
+/* Light Outline Button on Dark Sections */
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(247, 246, 242, 0.28);
+  color: #F7F6F2;
+}
+.btn-outline-light:hover {
+  background: #F7F6F2;
+  border-color: #F7F6F2;
+  color: #111315;
+}
+
+/* Header Action Pill — compact & crisp */
+header .nav-inner > .btn {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+/* Hero Action Bar — single clean row on desktop */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* App Preview Card Action Bar — unified height, single clean row on desktop */
+.subsite-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.subsite-cta-row .btn {
+  height: 37px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+.subsite-cta-row .btn-ghost {
+  padding: 0 11px;
+}
+
+/* Vertical stacked help-inbox list buttons stay left-aligned & sleek */
+.btn-inbox-row {
+  height: auto;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+}
+
+/* Pricing & Store Buttons (index.html & products.html) */
+.plan-buy-btn,
+.tier-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.16s ease,
+              border-color 0.16s ease,
+              color 0.16s ease,
+              box-shadow 0.16s ease;
+}
+.plan-buy-btn:hover,
+.tier-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 78, 40, 0.24);
+}
+
+.play-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(17, 19, 21, 0.12);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              color 0.18s ease,
+              box-shadow 0.18s ease;
+}
+.play-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(217, 78, 40, 0.28);
+}
+
+/* Portfolio Switcher Tabs */
+.tab-btn {
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  border-color: rgba(17, 19, 21, 0.14);
+  transition: all 0.18s ease;
+}
+.tab-btn:hover:not(.active) {
+  border-color: rgba(17, 19, 21, 0.32);
+  transform: translateY(-1px);
+}
+
+/* Newsletter / Filter / Small utility buttons on Blog & Policy pages */
+.filter-reset,
+.comment-submit,
+.btn-sm {
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .plan-buy-btn,
+  .tier-btn,
+  .play-btn,
+  .tab-btn {
+    transition: none;
+  }
+  .btn:hover,
+  .plan-buy-btn:hover,
+  .tier-btn:hover,
+  .play-btn:hover,
+  .tab-btn:hover:not(.active) {
+    transform: none;
+  }
+}
