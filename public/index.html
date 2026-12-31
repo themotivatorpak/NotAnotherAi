@@ -505,16 +505,27 @@
       border-bottom: 1px solid var(--hairline);
     }
     .cognition-strip {
-      margin-top: 28px;
+      margin-top: 26px;
       background: #FFFFFF;
-      border: 1px solid var(--ink);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--vermilion);
       border-radius: 12px;
       padding: 24px 26px;
-      box-shadow: 0 12px 30px rgba(17, 19, 21, 0.05);
+      box-shadow: 0 10px 26px rgba(17, 19, 21, 0.04);
+    }
+    .cognition-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 4px;
     }
     .cognition-strip-head {
       display: flex;
-      align-items: baseline;
+      align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
@@ -523,10 +534,11 @@
       border-bottom: 1px solid var(--hairline);
     }
     .cognition-strip-head strong {
-      font-size: 18px;
+      font-size: 20px;
       letter-spacing: -0.02em;
+      display: block;
     }
-    .cognition-strip-head span {
+    .cognition-strip-head span.cognition-sub {
       font-size: 13.5px;
       color: var(--muted);
     }
@@ -541,6 +553,8 @@
       border: 1px solid var(--hairline);
       border-radius: 9px;
       padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
     }
     .cognition-step .step-tag {
       font-family: 'JetBrains Mono', monospace;
@@ -562,6 +576,26 @@
       color: var(--muted);
       line-height: 1.5;
       margin: 0;
+    }
+    .cognition-tags {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cognition-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+    .cognition-tag.upcoming {
+      color: var(--muted);
+      border-style: dashed;
     }
     .cognition-step.step-accent {
       background: var(--paper-alt);
@@ -1453,29 +1487,6 @@
     <h2 style="font-size: 34px; letter-spacing: -0.025em; max-width: 680px;">
       Built on human judgment, purposeful engineering, and commercial discipline.
     </h2>
-    <div class="cognition-strip" aria-label="Think First, Refine With AI workflow">
-      <div class="cognition-strip-head">
-        <strong>Think First. Refine With AI.</strong>
-        <span>Great tools shouldn’t do the thinking for you — they should sharpen it.</span>
-      </div>
-      <div class="cognition-steps">
-        <div class="cognition-step">
-          <span class="step-tag">01 · Human Cognition · Start Free</span>
-          <h3>You think and plan first</h3>
-          <p>Outline the trip, weigh trade-offs, and decide what genuinely matters to you—without handing control to autopilot.</p>
-        </div>
-        <div class="cognition-step">
-          <span class="step-tag">02 · AI Refinement · When You Want Depth</span>
-          <h3>AI sharpens the plan</h3>
-          <p>When you’re ready, AI steps in to tighten pacing, spot hidden friction, extract booking details, and stress-test your options.</p>
-        </div>
-        <div class="cognition-step step-accent">
-          <span class="step-tag">03 · Clarity &amp; Growth · You Decide</span>
-          <h3>Better plans. Stronger judgment.</h3>
-          <p>You make the final call—leaving with a trip or decision that truly fits you, and sharper instincts for the next one.</p>
-        </div>
-      </div>
-    </div>
     <div class="pillars-grid">
       <div class="pillar-card">
         <span class="num">01 / PROBLEM FIRST</span>
@@ -1506,6 +1517,44 @@
         <span class="num">06 / CORE VALUES</span>
         <h3>Our Product Standard</h3>
         <p>Independent thinking. Human-centred design. Purposeful technology. Clear pricing. Plain 14-day refunds.</p>
+      </div>
+    </div>
+
+    <div class="cognition-strip" aria-label="How our 6 pillars translate into product outcomes">
+      <div class="cognition-strip-head">
+        <div>
+          <span class="cognition-kicker">THE OUTCOME OF OUR 6 PILLARS</span>
+          <strong>Think First. Refine With AI.</strong>
+        </div>
+        <span class="cognition-sub">Across our entire portfolio, tools shouldn’t do the thinking for you — they should sharpen it.</span>
+      </div>
+      <div class="cognition-steps">
+        <div class="cognition-step">
+          <span class="step-tag">Human First → Start Free</span>
+          <h3>You think and frame it first</h3>
+          <p>Start with your own reasoning—sketching a trip, weighing a real choice, setting a money goal, or preparing what you want to say—before any AI steps in.</p>
+          <div class="cognition-tags">
+            <span class="cognition-tag">Wayfare</span>
+            <span class="cognition-tag">SecondLook AI</span>
+          </div>
+        </div>
+        <div class="cognition-step">
+          <span class="step-tag">AI Refinement → When You Want Depth</span>
+          <h3>AI sharpens the draft</h3>
+          <p>When you’re ready for deeper support, AI tightens pacing, challenges blind spots, spots cash-flow friction, or adapts everyday tone and phrasing.</p>
+          <div class="cognition-tags">
+            <span class="cognition-tag upcoming">PayBrim · upcoming</span>
+            <span class="cognition-tag upcoming">WaySpeak · upcoming</span>
+          </div>
+        </div>
+        <div class="cognition-step step-accent">
+          <span class="step-tag">The Outcome → You Decide</span>
+          <h3>Better plans. Stronger judgment.</h3>
+          <p>You make the final call—leaving with a result that truly fits your life, and sharper instincts for the next trip, decision, budget, or conversation.</p>
+          <div class="cognition-tags">
+            <span class="cognition-tag">All Studio Apps</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
