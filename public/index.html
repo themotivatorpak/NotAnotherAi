@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Not Another Ai — Self-Serve Consumer Apps: Wayfare &amp; SecondLook AI</title>
-  <meta name="description" content="Not Another Ai makes self-serve consumer apps: Wayfare, a travel itinerary planner, and SecondLook AI, a structured decision tool. Start free, or buy passes, subscriptions, or credits and use them instantly." />
+  <meta name="description" content="Not Another Ai makes self-serve consumer apps: Wayfare, a free-to-start multi-city travel itinerary planner with .ics calendar sync, budget tracking, and offline safety cards, and SecondLook AI, a structured decision tool." />
   <link rel="canonical" href="https://notanotherai.studio/" />
   <meta property="og:title" content="Not Another Ai — Wayfare &amp; SecondLook AI" />
   <meta property="og:description" content="Self-serve consumer apps: Wayfare (travel planner) and SecondLook AI (decision support). Buy passes, subscriptions, or credits and use them instantly." />
@@ -503,6 +503,74 @@
     .philosophy-section {
       padding: 76px 0;
       border-bottom: 1px solid var(--hairline);
+    }
+    .cognition-strip {
+      margin-top: 28px;
+      background: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 30px rgba(17, 19, 21, 0.05);
+    }
+    .cognition-strip-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .cognition-strip-head strong {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .cognition-strip-head span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .cognition-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .cognition-step {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 9px;
+      padding: 18px 20px;
+    }
+    .cognition-step .step-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .cognition-step h3 {
+      font-size: 16.5px;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+    .cognition-step p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .cognition-step.step-accent {
+      background: var(--paper-alt);
+      border-color: rgba(217, 78, 40, 0.35);
+    }
+    @media (max-width: 820px) {
+      .cognition-steps {
+        grid-template-columns: 1fr;
+      }
     }
     .pillars-grid {
       display: grid;
@@ -1385,6 +1453,29 @@
     <h2 style="font-size: 34px; letter-spacing: -0.025em; max-width: 680px;">
       Built on human judgment, purposeful engineering, and commercial discipline.
     </h2>
+    <div class="cognition-strip" aria-label="Think First, Refine With AI workflow">
+      <div class="cognition-strip-head">
+        <strong>Think First. Refine With AI.</strong>
+        <span>Great tools shouldn’t do the thinking for you — they should sharpen it.</span>
+      </div>
+      <div class="cognition-steps">
+        <div class="cognition-step">
+          <span class="step-tag">01 · Human Cognition · Start Free</span>
+          <h3>You think and plan first</h3>
+          <p>Outline the trip, weigh trade-offs, and decide what genuinely matters to you—without handing control to autopilot.</p>
+        </div>
+        <div class="cognition-step">
+          <span class="step-tag">02 · AI Refinement · When You Want Depth</span>
+          <h3>AI sharpens the plan</h3>
+          <p>When you’re ready, AI steps in to tighten pacing, spot hidden friction, extract booking details, and stress-test your options.</p>
+        </div>
+        <div class="cognition-step step-accent">
+          <span class="step-tag">03 · Clarity &amp; Growth · You Decide</span>
+          <h3>Better plans. Stronger judgment.</h3>
+          <p>You make the final call—leaving with a trip or decision that truly fits you, and sharper instincts for the next one.</p>
+        </div>
+      </div>
+    </div>
     <div class="pillars-grid">
       <div class="pillar-card">
         <span class="num">01 / PROBLEM FIRST</span>
@@ -1399,7 +1490,7 @@
       <div class="pillar-card">
         <span class="num">03 / HUMAN OVERSIGHT</span>
         <h3>Human-Centred Thinking</h3>
-        <p>Software should amplify your judgment and keep you in command, rather than replacing human discernment.</p>
+        <p>Software should strengthen your thinking, planning, and judgment—supporting you with AI refinement rather than replacing human discernment.</p>
       </div>
       <div class="pillar-card">
         <span class="num">04 / SHARP IDENTITY</span>
@@ -1549,12 +1640,12 @@
       logo: "assets/apps/wayfare-logo.jpg",
       slug: "https://notanotherai.studio/products#wayfare",
       category: "SELF-SERVE TRAVEL PLANNER",
-      title: "Wayfare — Travel itineraries shaped around real journeys.",
-      desc: "Stop wrestling with dozens of open browser tabs. Wayfare is a self-serve travel planner that turns your destination, pace, and preferences into realistic day-by-day itineraries you can use immediately on the web or Android.",
+      title: "Wayfare — Realistic day-by-day travel itineraries without the rush.",
+      desc: "Plan single- or multi-city trips without juggling dozens of tabs. Wayfare pairs neighborhood-paced daily schedules, .ics calendar sync, and live per-head budgeting with offline safety tools on web and Android.",
       bullets: [
-        "Paced daily schedules grouped sensibly by neighborhood and transit flow",
-        "Offline trip cache, high-contrast driver placards, ICE card & group expense split",
-        "Start free, or unlock a 60-Day Trip Pass ($9.99) or Pro subscription instantly"
+        "Neighborhood-paced itineraries with transit buffers and .ics calendar sync",
+        "Live per-head budget tracker, offline trip cache, ICE card & “Show the Driver” placards",
+        "Start free with no subscription, or unlock a 60-Day Trip Pass ($9.99) or Pro anytime"
       ],
       ctaText: "Google Play →",
       ctaUrl: "https://play.google.com/store/apps/details?id=com.notanotherai.wayfare",
