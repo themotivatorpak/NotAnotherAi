@@ -155,7 +155,7 @@
 
     /* Hero */
     .hero {
-      padding: 80px 0 68px;
+      padding: 84px 0 76px;
       border-bottom: 1px solid var(--hairline);
     }
     .hero-grid {
@@ -196,14 +196,14 @@
       background: #FFFFFF;
       border: 1px solid var(--hairline);
       border-radius: 12px;
-      padding: 36px 30px;
+      padding: 40px 30px;
       text-align: center;
       box-shadow: 0 12px 32px rgba(17, 19, 21, 0.04);
     }
     .hero-card img {
-      width: 176px;
+      width: 172px;
       height: auto;
-      margin: 0 auto 16px;
+      margin: 0 auto 10px;
       display: block;
     }
     .hero-card .wordmark {
@@ -242,7 +242,7 @@
 
     /* Portfolio Subsite Switcher */
     .portfolio-section {
-      padding: 76px 0;
+      padding: 80px 0;
       border-bottom: 1px solid var(--hairline);
     }
     .section-head {
@@ -501,7 +501,7 @@
 
     /* Philosophy */
     .philosophy-section {
-      padding: 76px 0;
+      padding: 80px 0;
       border-bottom: 1px solid var(--hairline);
     }
     .cognition-strip {
@@ -637,7 +637,7 @@
 
     /* Support & Contact Routing Section */
     .support-section {
-      padding: 76px 0;
+      padding: 80px 0;
       border-bottom: 1px solid var(--hairline);
       background: var(--paper-alt);
     }
@@ -1334,7 +1334,7 @@
     <div class="hero-card">
       <img src="assets/brand/nai-logo-master.svg" alt="Not Another Ai monogram" />
       <div class="wordmark">Not Another A<span class="nai-dot-i">i</span></div>
-      <a href="https://notanotherai.studio" class="domain-pill">https://notanotherai.studio</a>
+      <a href="https://notanotherai.studio" class="domain-pill">notanotherai.studio</a>
       <div class="quote-box">
         “Don’t build AI for the sake of AI.<br>Build things that matter and drive growth.”
       </div>
@@ -1365,7 +1365,7 @@
     <div class="subsite-browser">
       <div class="browser-bar">
         <div class="browser-dots"><span></span><span></span><span></span></div>
-        <div class="browser-url" id="browserUrl">https://notanotherai.studio/products#wayfare</div>
+        <div class="browser-url" id="browserUrl">notanotherai.studio/products#wayfare</div>
         <div style="opacity: 0.78;">PRODUCT PREVIEW</div>
       </div>
       <div class="subsite-body" id="subsiteContent">
@@ -1750,7 +1750,7 @@
     if (!apps[key]) key = 'wayfare';
     const app = apps[key];
     tabs.forEach(t => t.classList.toggle('active', t.dataset.app === key));
-    urlEl.textContent = app.slug;
+    urlEl.textContent = app.slug.replace(/^https?:\/\//, '');
     if (updateHash && window.location.hash !== '#' + key) {
       history.replaceState(null, '', '#' + key);
     }
@@ -1774,6 +1774,9 @@
       ? `<a href="${app.videoUrl}"${videoTarget} class="btn btn-vermilion">${app.videoText}</a>`
       : '';
 
+    contentEl.classList.remove('is-swapping');
+    void contentEl.offsetWidth;
+    contentEl.classList.add('is-swapping');
     contentEl.innerHTML = `
       <div>
         <div class="publisher-pill">

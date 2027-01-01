@@ -73,7 +73,8 @@
 }
 
 .btn:active {
-  transform: translateY(0);
+  transform: scale(0.97);
+  transition-duration: 0.1s;
 }
 
 .btn:focus-visible,
@@ -248,6 +249,13 @@ header .nav-inner > .btn {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(217, 78, 40, 0.24);
 }
+.plan-buy-btn:active,
+.tier-btn:active,
+.play-btn:active,
+.tab-btn:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
 
 .play-btn {
   height: 38px;
@@ -308,6 +316,9 @@ header .nav-inner > .btn {
   .tab-btn:hover:not(.active) {
     transform: none;
   }
+  .subsite-body.is-swapping {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
@@ -316,6 +327,46 @@ header .nav-inner > .btn {
    ========================================================================== */
 :root {
   --nai-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --muted: #40444B;
+}
+
+/* Impeccable one-pass card & micro-contrast polish (brand book 100% locked) */
+.hero-card {
+  border-color: rgba(17, 19, 21, 0.11);
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.03), 0 16px 38px rgba(17, 19, 21, 0.06);
+}
+
+.subsite-browser,
+.product-col {
+  border-color: rgba(17, 19, 21, 0.14);
+  box-shadow: 0 1px 3px rgba(17, 19, 21, 0.04), 0 18px 42px rgba(17, 19, 21, 0.07);
+}
+
+.cognition-step .step-tag,
+.product-badge,
+.benefits-heading,
+.price-currency-tag {
+  font-size: 11px;
+}
+
+.btn-ghost {
+  color: #40444B;
+}
+
+/* Subtle 180ms app-switcher cross-fade (emilkowalski motion discipline) */
+@keyframes naiTabSwap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subsite-body.is-swapping {
+  animation: naiTabSwap 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 header {
@@ -327,9 +378,9 @@ header {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(17, 19, 21, 0.14);
-  transition: background-color 0.4s var(--nai-ease),
-              border-color 0.4s var(--nai-ease),
-              padding 0.4s var(--nai-ease);
+  transition: background-color 0.32s var(--nai-ease),
+              border-color 0.32s var(--nai-ease),
+              padding 0.32s var(--nai-ease);
 }
 
 header .nav-inner {
@@ -340,30 +391,30 @@ header .nav-inner {
   border: 1px solid transparent;
   background: transparent;
   box-shadow: 0 0 0 rgba(17, 19, 21, 0);
-  transition: height 0.4s var(--nai-ease),
-              max-width 0.4s var(--nai-ease),
-              padding 0.4s var(--nai-ease),
-              gap 0.4s var(--nai-ease),
-              border-radius 0.4s var(--nai-ease),
-              border-color 0.4s var(--nai-ease),
-              background-color 0.4s var(--nai-ease),
-              box-shadow 0.4s var(--nai-ease),
-              backdrop-filter 0.4s var(--nai-ease);
+  will-change: transform, max-width, box-shadow;
+  transition: height 0.32s var(--nai-ease),
+              max-width 0.32s var(--nai-ease),
+              padding 0.32s var(--nai-ease),
+              gap 0.32s var(--nai-ease),
+              border-radius 0.32s var(--nai-ease),
+              border-color 0.32s var(--nai-ease),
+              background-color 0.32s var(--nai-ease),
+              box-shadow 0.32s var(--nai-ease);
 }
 
 header .brand-lockup svg,
 header .brand-lockup img {
-  transition: height 0.35s var(--nai-ease), width 0.35s var(--nai-ease);
+  transition: height 0.28s var(--nai-ease), width 0.28s var(--nai-ease);
 }
 
 header .brand-name {
   white-space: nowrap;
-  transition: font-size 0.35s var(--nai-ease);
+  transition: font-size 0.28s var(--nai-ease);
 }
 
 header nav.main-links {
   white-space: nowrap;
-  transition: gap 0.35s var(--nai-ease), font-size 0.35s var(--nai-ease);
+  transition: gap 0.28s var(--nai-ease), font-size 0.28s var(--nai-ease);
 }
 
 /* Scrolled Floating Glass Pill State */
@@ -383,11 +434,11 @@ header.is-scrolled .nav-inner {
   padding: 0 10px 0 20px;
   gap: 20px;
   border-radius: 999px;
-  background: rgba(247, 246, 242, 0.86);
+  background: rgba(247, 246, 242, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-color: rgba(17, 19, 21, 0.14);
-  box-shadow: 0 12px 34px rgba(17, 19, 21, 0.11);
+  border-color: rgba(17, 19, 21, 0.12);
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.04), 0 10px 28px rgba(17, 19, 21, 0.10);
 }
 
 header.is-scrolled .brand-lockup svg,
