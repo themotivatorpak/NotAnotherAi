@@ -30,7 +30,7 @@
         priceDisplay: "$9.99 one-time (60 days, non-renewing)",
         summary: "2 multi-city trips (up to 15 days, 3 cities), 100% ad-free, Offline Cache & Airplane Mode, AI planners/scanners, Group Expense Splitting & PDF exports.",
         immediateDigital: true,
-        checkoutUrl: "", // Paste Creem checkout URL here when created
+        checkoutUrl: "https://www.creem.io/product/prod_5n79pTPxDBitcE27syrGo6",
         priceId: "",
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
@@ -42,7 +42,7 @@
         priceDisplay: "$3.99 first month intro, then $4.99/month",
         summary: "Auto-renewing monthly Pro access (1 multi-city trip/month up to 28 days & 3 cities, full offline & AI travel suite, cancel anytime).",
         immediateDigital: true,
-        checkoutUrl: "",
+        checkoutUrl: "https://www.creem.io/product/prod_6IrqR8ZT5kQW45YbFmHe1A",
         priceId: "",
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
@@ -54,7 +54,7 @@
         priceDisplay: "$39.99 first year intro, then $49.99/year",
         summary: "Best-value annual Pro subscription across international & multi-stop trips, full offline cache, AI scanners, and group expense splitting. Cancel anytime.",
         immediateDigital: true,
-        checkoutUrl: "",
+        checkoutUrl: "https://www.creem.io/product/prod_68Wmazx21jekADYfWgCF0z",
         priceId: "",
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
@@ -66,7 +66,7 @@
         priceDisplay: "$3.99 one-time (5 non-expiring reports)",
         summary: "5 complete structured multi-angle decision briefings. Non-expiring, stackable credits with no recurring subscription.",
         immediateDigital: true,
-        checkoutUrl: "",
+        checkoutUrl: "https://www.creem.io/product/prod_6yWYkt2KGkwA82EQ9fBXCx",
         priceId: "",
         fallbackUrl: "https://play.google.com/store/apps/details?id=com.secondlook.ai.staging"
       }
