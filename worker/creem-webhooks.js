@@ -163,12 +163,93 @@ export async function handleCreemWebhookRequest(request, env) {
         info.orderId,
         new Date().toISOString()
       ).run();
+
+      if (info.email && info.app !== "unknown" && info.action !== "ignored") {
+        await db.prepare(
+          `CREATE TABLE IF NOT EXISTS creem_entitlements (
+            email TEXT NOT NULL,
+            app TEXT NOT NULL,
+            plan TEXT NOT NULL,
+            status TEXT NOT NULL,
+            credits_granted INTEGER NOT NULL DEFAULT 0,
+            last_order_id TEXT,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY (email, app)
+          )`
+        ).run();
+
+        const status =
+          info.action === "grant_or_activate"
+            ? "active"
+            : info.action === "revoke_refund_or_dispute"
+            ? "revoked_refund"
+            : "canceled";
+
+        const creditsToAdd = info.action === "grant_or_activate" ? info.credits : 0;
+
+        await db.prepare(
+          `INSERT INTO creem_entitlements (email, app, plan, status, credits_granted, last_order_id, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(email, app) DO UPDATE SET
+             plan = excluded.plan,
+             status = excluded.status,
+             credits_granted = CASE
+               WHEN excluded.status = 'revoked_refund' THEN 0
+               ELSE creem_entitlements.credits_granted + excluded.credits_granted
+             END,
+             last_order_id = excluded.last_order_id,
+             updated_at = excluded.updated_at`
+        ).bind(
+          info.email,
+          info.app,
+          info.plan,
+          status,
+          creditsToAdd,
+          info.orderId,
+          new Date().toISOString()
+        ).run();
+      }
     } catch (err) {
       console.error("[creem-webhook] D1 log error:", err?.message || err);
     }
   }
 
   return new Response(JSON.stringify({ ok: true, ...info }), {
+    status: 200,
+    headers: { "Content-Type": "application/json; charset=utf-8" }
+  });
+}
+
+export async function handleEntitlementsLookup(request, env) {
+  if (request.method !== "GET") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405 });
+  }
+  const auth = request.headers.get("authorization") || "";
+  const expected = env.CREEM_WEBHOOK_SECRET ? `Bearer ${env.CREEM_WEBHOOK_SECRET}` : "";
+  if (!expected || !timingSafeEqualHex(
+    Array.from(new TextEncoder().encode(auth)).map((b) => b.toString(16).padStart(2, "0")).join(""),
+    Array.from(new TextEncoder().encode(expected)).map((b) => b.toString(16).padStart(2, "0")).join("")
+  )) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
+  }
+
+  const url = new URL(request.url);
+  const email = (url.searchParams.get("email") || "").trim().toLowerCase();
+  const app = (url.searchParams.get("app") || "").trim().toLowerCase();
+  if (!email) {
+    return new Response(JSON.stringify({ error: "email required" }), { status: 400 });
+  }
+
+  const db = env.BILLING_DB || env.COMMENTS_DB;
+  if (!db) {
+    return new Response(JSON.stringify({ error: "Database unavailable" }), { status: 503 });
+  }
+
+  const rows = app
+    ? await db.prepare("SELECT * FROM creem_entitlements WHERE email = ? AND app = ?").bind(email, app).all()
+    : await db.prepare("SELECT * FROM creem_entitlements WHERE email = ?").bind(email).all();
+
+  return new Response(JSON.stringify({ ok: true, entitlements: rows?.results || [] }), {
     status: 200,
     headers: { "Content-Type": "application/json; charset=utf-8" }
   });

@@ -11,7 +11,7 @@
  */
 import { handleNewsRequest } from "./news-api.js";
 import { handleCommentsRequest, runPendingCommentsDigest } from "./comments-api.js";
-import { handleCreemWebhookRequest } from "./creem-webhooks.js";
+import { handleCreemWebhookRequest, handleEntitlementsLookup } from "./creem-webhooks.js";
 import { handlePaddleWebhookRequest } from "./paddle-webhooks.js";
 
 export default {
@@ -53,6 +53,10 @@ export default {
 
     if (url.pathname === "/api/webhooks/creem") {
       return handleCreemWebhookRequest(request, env);
+    }
+
+    if (url.pathname === "/api/entitlements") {
+      return handleEntitlementsLookup(request, env);
     }
 
     if (url.pathname === "/api/webhooks/paddle") {
