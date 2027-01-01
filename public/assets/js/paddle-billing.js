@@ -1,20 +1,21 @@
 /**
- * Not Another Ai — Shared Paddle Billing & Pre-Checkout Clickwrap Gate
+ * Not Another Ai — Shared Web Billing & Pre-Checkout Clickwrap Gate
  *
  * Self-serve consumer software products only: Wayfare & SecondLook AI.
  * Enforces:
- *   1. Unchecked-by-default 1-liner Terms / Privacy / Plain 14-Day Refund Policy clickwrap agreement.
- *   2. Paddle Merchant-of-Record disclosure & plain 14-day full refund guarantee (no usage waiver).
- *   3. Injects policyVersion + ISO consent timestamp directly into Paddle customData
- *      so every Paddle transaction & webhook carries permanent audit proof.
+ *   1. Unchecked-by-default 1-liner Terms & Privacy Policy clickwrap agreement.
+ *   2. Unchecked-by-default 1-liner Refund Policy & Immediate Digital Access consent
+ *      (acknowledging the 14-day withdrawal right ends once credits or pass features are used).
+ *   3. Injects policyVersion + ISO consent timestamps into checkout metadata
+ *      so every transaction & webhook carries permanent audit proof.
  */
 (function (global) {
   "use strict";
 
   const DEFAULT_CONFIG = {
     environment: "production", // "sandbox" | "production"
-    clientToken: "", // Paste Paddle client-side token (live_... or test_...) once approved
-    policyVersion: "v1.6-2026-12-28",
+    clientToken: "", // Optional checkout token / link config once live SKUs are created
+    policyVersion: "v1.7-2027-01-01",
     urls: {
       tos: "https://notanotherai.studio/tos",
       privacy: "https://notanotherai.studio/privacy",
@@ -27,8 +28,10 @@
         plan: "trip_60d",
         label: "Wayfare — 60-Day Trip Pass",
         priceDisplay: "$9.99 one-time (60 days, non-renewing)",
-        summary: "2 multi-city trips (up to 15 days, 3 cities), 100% ad-free, Offline Cache & Airplane Mode, AI planners/scanners, Group Expense Splitting & PDF exports. Covered by our plain 14-day refund policy.",
-        priceId: "", // Paste Paddle pri_... ID here
+        summary: "2 multi-city trips (up to 15 days, 3 cities), 100% ad-free, Offline Cache & Airplane Mode, AI planners/scanners, Group Expense Splitting & PDF exports.",
+        immediateDigital: true,
+        checkoutUrl: "", // Paste Creem checkout URL here when created
+        priceId: "",
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
       wayfare_monthly_pro: {
@@ -37,7 +40,9 @@
         plan: "monthly_pro",
         label: "Wayfare — Monthly Pro",
         priceDisplay: "$3.99 first month intro, then $4.99/month",
-        summary: "Auto-renewing monthly Pro access (1 multi-city trip/month up to 28 days & 3 cities, full offline & AI travel suite, cancel anytime). Covered by our plain 14-day refund policy.",
+        summary: "Auto-renewing monthly Pro access (1 multi-city trip/month up to 28 days & 3 cities, full offline & AI travel suite, cancel anytime).",
+        immediateDigital: true,
+        checkoutUrl: "",
         priceId: "",
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
@@ -47,7 +52,9 @@
         plan: "annual_pro",
         label: "Wayfare — Annual Pro",
         priceDisplay: "$39.99 first year intro, then $49.99/year",
-        summary: "Best-value annual Pro subscription across international & multi-stop trips, full offline cache, AI scanners, and group expense splitting. Cancel anytime; covered by our plain 14-day refund policy.",
+        summary: "Best-value annual Pro subscription across international & multi-stop trips, full offline cache, AI scanners, and group expense splitting. Cancel anytime.",
+        immediateDigital: true,
+        checkoutUrl: "",
         priceId: "",
         fallbackUrl: "https://wayfare.notanotherai.studio"
       },
@@ -57,7 +64,9 @@
         plan: "credits_5pack",
         label: "SecondLook AI — 5-Report Credit Pack",
         priceDisplay: "$3.99 one-time (5 non-expiring reports)",
-        summary: "5 complete structured multi-angle decision briefings. Non-expiring, stackable credits with no recurring subscription. Covered by our plain 14-day refund policy.",
+        summary: "5 complete structured multi-angle decision briefings. Non-expiring, stackable credits with no recurring subscription.",
+        immediateDigital: true,
+        checkoutUrl: "",
         priceId: "",
         fallbackUrl: "https://play.google.com/store/apps/details?id=com.secondlook.ai.staging"
       }
@@ -234,15 +243,19 @@
         </div>
         <label class="nai-cw-check" for="naiCwTosBox">
           <input type="checkbox" id="naiCwTosBox" />
-          <span>I have read and agree to the <a href="${cfg.urls.tos}" target="_blank" rel="noopener noreferrer">Terms of Service</a>, <a href="${cfg.urls.privacy}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>, and <a href="${cfg.urls.refunds}" target="_blank" rel="noopener noreferrer">Plain 14-Day Refund Policy</a>.</span>
+          <span>I have read and agree to the <a href="${cfg.urls.tos}" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="${cfg.urls.privacy}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+        </label>
+        <label class="nai-cw-check" id="naiCwImmWrap" for="naiCwImmBox">
+          <input type="checkbox" id="naiCwImmBox" />
+          <span>I agree to the <a href="${cfg.urls.refunds}" target="_blank" rel="noopener noreferrer">Refund Policy</a> and request immediate digital access (acknowledging the 14-day withdrawal right ends once credits or pass features are used).</span>
         </label>
         <div class="nai-cw-legal-note">
-          Web orders are processed by our authorized <strong>Merchant of Record</strong> and include a full <strong>14-day refund window</strong> from purchase.
+          Web orders are processed by <strong>Creem.io</strong> as Merchant of Record. Unused purchases remain eligible for a 14-day refund; full statutory disclosures are in our linked Refund Policy.
         </div>
         <div class="nai-cw-status" id="naiCwStatus"></div>
         <div class="nai-cw-actions">
           <button type="button" class="nai-cw-btn nai-cw-btn-cancel" id="naiCwCancelBtn">Cancel</button>
-          <button type="button" class="nai-cw-btn nai-cw-btn-primary" id="naiCwProceedBtn" disabled title="Check the agreement box above to proceed">Continue to Secure Checkout →</button>
+          <button type="button" class="nai-cw-btn nai-cw-btn-primary" id="naiCwProceedBtn" disabled title="Check both required agreement boxes above to proceed">Continue to Secure Checkout →</button>
         </div>
       </div>
     `;
@@ -250,13 +263,18 @@
     document.body.appendChild(backdrop);
 
     const tosBox = backdrop.querySelector("#naiCwTosBox");
+    const immBox = backdrop.querySelector("#naiCwImmBox");
     const proceedBtn = backdrop.querySelector("#naiCwProceedBtn");
 
     function syncButtonState() {
-      proceedBtn.disabled = !tosBox.checked;
+      const cfgNow = getConfig();
+      const item = cfgNow.prices[activeSkuKey];
+      const needImm = !item || item.immediateDigital !== false;
+      proceedBtn.disabled = !(tosBox.checked && (!needImm || immBox.checked));
     }
 
     tosBox.addEventListener("change", syncButtonState);
+    immBox.addEventListener("change", syncButtonState);
     backdrop.querySelector("#naiCwCloseBtn").addEventListener("click", closeCheckoutGate);
     backdrop.querySelector("#naiCwCancelBtn").addEventListener("click", closeCheckoutGate);
     backdrop.addEventListener("click", (e) => {
@@ -279,7 +297,9 @@
         plan: item.plan,
         policyVersion: cfgNow.policyVersion,
         tosPrivacyRefundAccepted: "true",
-        tosAcceptedAt: acceptedAt
+        tosAcceptedAt: acceptedAt,
+        immediateDeliveryConsent: item.immediateDigital !== false ? "true" : "false",
+        immediateDeliveryConsentAt: item.immediateDigital !== false ? acceptedAt : ""
       };
 
       try {
@@ -288,6 +308,16 @@
 
       if (typeof activeUserCtx.onConsentRecorded === "function") {
         try { activeUserCtx.onConsentRecorded(consentRecord); } catch (_) {}
+      }
+
+      if (item.checkoutUrl) {
+        const u = new URL(item.checkoutUrl, window.location.origin);
+        if (emailVal) u.searchParams.set("email", emailVal);
+        u.searchParams.set("policy_version", cfgNow.policyVersion);
+        u.searchParams.set("consent_at", acceptedAt);
+        closeCheckoutGate();
+        window.location.href = u.toString();
+        return;
       }
 
       const statusEl = backdrop.querySelector("#naiCwStatus");
@@ -346,7 +376,11 @@
     emailInput.value = activeUserCtx.email || "";
 
     const tosBox = backdrop.querySelector("#naiCwTosBox");
+    const immBox = backdrop.querySelector("#naiCwImmBox");
+    const immWrap = backdrop.querySelector("#naiCwImmWrap");
     tosBox.checked = false;
+    if (immBox) immBox.checked = false;
+    if (immWrap) immWrap.style.display = item.immediateDigital !== false ? "flex" : "none";
 
     const statusEl = backdrop.querySelector("#naiCwStatus");
     statusEl.classList.remove("visible");
