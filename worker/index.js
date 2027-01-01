@@ -3,13 +3,15 @@
  * Routes:
  *   GET  /api/news?...            -> Live cached RSS proxy (Industry Radar, $0 cost)
  *   *    /api/comments...         -> Native D1 comments API + 1-Click Signed Moderation Bot
- *   POST /api/webhooks/paddle     -> Verified Paddle Billing webhook & refund-clawback receiver
+ *   POST /api/webhooks/creem      -> Verified Creem.io webhook & entitlement sync receiver
+ *   POST /api/webhooks/paddle     -> Legacy Paddle webhook receiver
  *   *    /*                       -> Static assets from ./public (env.ASSETS)
  * Scheduled Cron:
  *   0 4 * * * (9:00 AM PKT)       -> Quiet D1 pending-comment digest (silent when 0 pending)
  */
 import { handleNewsRequest } from "./news-api.js";
 import { handleCommentsRequest, runPendingCommentsDigest } from "./comments-api.js";
+import { handleCreemWebhookRequest } from "./creem-webhooks.js";
 import { handlePaddleWebhookRequest } from "./paddle-webhooks.js";
 
 export default {
@@ -47,6 +49,10 @@ export default {
     if (url.pathname.length > 1 && url.pathname.endsWith("/") && !url.pathname.startsWith("/api/")) {
       const cleanPath = url.pathname.replace(/\/+$/, "");
       return Response.redirect(`${url.origin}${cleanPath}${url.search}`, 301);
+    }
+
+    if (url.pathname === "/api/webhooks/creem") {
+      return handleCreemWebhookRequest(request, env);
     }
 
     if (url.pathname === "/api/webhooks/paddle") {
